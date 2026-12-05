@@ -29,6 +29,11 @@ Fedora (ffmpeg-free includes libopus):
     sudo dnf install ffmpeg-free pulseaudio-utils gcc pkgconf-pkg-config \
         libX11-devel libxkbcommon-devel libxkbcommon-x11 mesa-libGL-devel
 
+Arch Linux:
+
+    sudo pacman -S --needed ffmpeg libpulse base-devel pkgconf \
+        libx11 libxkbcommon libxkbcommon-x11 libglvnd mesa
+
 Windows:
 
     winget install Gyan.FFmpeg
