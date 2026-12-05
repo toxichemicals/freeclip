@@ -2,8 +2,8 @@
 //! hotkeys keep working while the window is minimized or hidden.
 
 use super::config::Settings;
-use super::ffmpeg::{self, Encoder};
 use super::mixer::{self, ReplayBuffer, RATE};
+use super::opus::{self, Encoder};
 use super::{audio, platform, Action};
 use std::path::PathBuf;
 use std::sync::mpsc::{self, RecvTimeoutError, Sender};
@@ -197,7 +197,7 @@ impl Worker {
             return Ok("Already recording".into());
         }
         self.ensure_capture()?;
-        let path = ffmpeg::reserve(
+        let path = opus::reserve(
             &self.out_dir,
             &format!("recording_{}", platform::timestamp()),
         )?;
@@ -242,7 +242,7 @@ impl Worker {
             return Err("Nothing buffered yet".into());
         }
         let seconds = replay.seconds();
-        let path = ffmpeg::reserve(&self.out_dir, &format!("clip_{}", platform::timestamp()))?;
+        let path = opus::reserve(&self.out_dir, &format!("clip_{}", platform::timestamp()))?;
         let mut encoder = Encoder::start(path)?;
         let status = self.status.clone();
         // Set before spawning, so it cannot overwrite the result.

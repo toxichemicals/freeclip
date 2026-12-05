@@ -7,6 +7,8 @@ description = "Audio-only recorder and replay clipper with global hotkeys"
 [dependencies]
 eframe = "0.29"
 global-hotkey = "0.6"
+# Builds libopus from source and links it statically (needs CMake and a C compiler).
+opusic-sys = "0.7.9"
 
 [target.'cfg(windows)'.dependencies]
 cpal = "0.15"
@@ -16,3 +18,7 @@ dirs = "5"
 [profile.release]
 lto = "thin"
 strip = true
+
+[lints.rust]
+# `standalone` is set by the dependency-free test command in the README.
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(standalone)"] }

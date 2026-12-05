@@ -100,7 +100,6 @@ struct App {
     settings: Settings,
     devices: Devices,
     device_problem: String,
-    startup_problem: Option<String>,
     hotkeys: Hotkeys,
 }
 
@@ -195,9 +194,6 @@ impl eframe::App for App {
         let active = recording.is_some() || status.replay_on;
 
         egui::CentralPanel::default().show(ctx, |ui| {
-            if let Some(problem) = &self.startup_problem {
-                ui.colored_label(egui::Color32::RED, problem);
-            }
             ui.add_enabled_ui(!active, |ui| {
                 egui::Grid::new("devices")
                     .num_columns(2)
@@ -288,7 +284,7 @@ impl eframe::App for App {
     }
 }
 
-pub fn run(engine: &Engine, startup_problem: Option<String>) -> Result<(), eframe::Error> {
+pub fn run(engine: &Engine) -> Result<(), eframe::Error> {
     let tx = engine.tx.clone();
     let status = engine.status.clone();
     let shared = engine.settings.clone();
@@ -310,7 +306,6 @@ pub fn run(engine: &Engine, startup_problem: Option<String>) -> Result<(), efram
                 settings,
                 devices: Devices::default(),
                 device_problem: String::new(),
-                startup_problem,
                 hotkeys,
             };
             app.refresh_devices();

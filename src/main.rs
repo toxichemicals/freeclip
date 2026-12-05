@@ -5,7 +5,7 @@ mod gui;
 
 use backend::config::{self, Settings};
 use backend::engine::Engine;
-use backend::{ffmpeg, platform};
+use backend::platform;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     #[cfg(unix)]
@@ -27,8 +27,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     backend::ipc::listen(&socket, engine.tx.clone())
         .map_err(|e| format!("Could not start (is audiorec already running?): {e}"))?;
 
-    let startup_problem = ffmpeg::check().err();
-    let result = gui::run(&engine, startup_problem);
+    let result = gui::run(&engine);
 
     engine.shutdown(); // finalizes a recording that is still running
     #[cfg(unix)]

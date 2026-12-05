@@ -1,11 +1,10 @@
-//! Everything except the GUI and hotkeys. On Linux this uses only the standard
-//! library, so it can be tested on its own:
-//!     rustc --edition 2021 --test src/backend/mod.rs -o /tmp/t && /tmp/t
+//! Everything except the GUI and hotkeys. On Linux this needs only the standard
+//! library and libopus, so it can be tested on its own (see the README).
 
 pub mod config;
 pub mod engine;
-pub mod ffmpeg;
 pub mod mixer;
+pub mod opus;
 pub mod platform;
 
 #[cfg(target_os = "linux")]
