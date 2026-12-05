@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dev.freeclip.recorder"
+    android:versionCode="1"
+    android:versionName="1.1.0">
+
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34" />
+
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Save to /storage/emulated/0/Download. Android 6-10: the storage
+         permission. Android 11+: "All files access", switched on in Settings. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <!-- Optional capture of other apps' audio (Android 10+). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+
+    <!-- The app is native: MainActivity (a NativeActivity) loads libfreeclip.so
+         and calls android_main. The Java in android/java is only the screen
+         capture permission result and the capture service. -->
+    <application
+        android:label="freeclip"
+        android:hasCode="true"
+        android:requestLegacyExternalStorage="true"
+        android:extractNativeLibs="true">
+        <activity
+            android:name="dev.freeclip.recorder.MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|uiMode|smallestScreenSize|density">
+            <meta-data android:name="android.app.lib_name" android:value="freeclip" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service
+            android:name="dev.freeclip.recorder.CaptureService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+    </application>
+</manifest>

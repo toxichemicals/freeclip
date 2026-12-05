@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 //! `audiorec record|stop|clip|replay` controls the running program. This is how
+=======
+//! `freeclip record|stop|clip|replay` controls the running program. This is how
+>>>>>>> dbbd3e0 (More Features & Android support!)
 //! to get global shortcuts on Wayland: bind these commands in the desktop's
 //! keyboard settings.
 
@@ -15,10 +19,17 @@ use std::time::Duration;
 /// A socket inside a directory only the current user can access.
 pub fn socket_path() -> io::Result<PathBuf> {
     if let Some(dir) = std::env::var_os("XDG_RUNTIME_DIR") {
+<<<<<<< HEAD
         return Ok(PathBuf::from(dir).join("audiorec.sock"));
     }
     let uid = std::fs::metadata("/proc/self")?.uid();
     let dir = PathBuf::from(format!("/tmp/audiorec-{uid}"));
+=======
+        return Ok(PathBuf::from(dir).join("freeclip.sock"));
+    }
+    let uid = std::fs::metadata("/proc/self")?.uid();
+    let dir = PathBuf::from(format!("/tmp/freeclip-{uid}"));
+>>>>>>> dbbd3e0 (More Features & Android support!)
     match std::fs::DirBuilder::new().mode(0o700).create(&dir) {
         Err(e) if e.kind() != io::ErrorKind::AlreadyExists => return Err(e),
         _ => {}
@@ -27,7 +38,11 @@ pub fn socket_path() -> io::Result<PathBuf> {
     if !meta.is_dir() || meta.uid() != uid || meta.mode() & 0o077 != 0 {
         return Err(io::Error::other("unsafe runtime directory in /tmp"));
     }
+<<<<<<< HEAD
     Ok(dir.join("audiorec.sock"))
+=======
+    Ok(dir.join("freeclip.sock"))
+>>>>>>> dbbd3e0 (More Features & Android support!)
 }
 
 pub fn send(path: &Path, action: Action) -> io::Result<()> {

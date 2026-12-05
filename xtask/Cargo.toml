@@ -1,0 +1,9 @@
+[package]
+name = "xtask"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# Only used to add the native library to the APK that aapt2 produces.
+zip = { version = "2", default-features = false }

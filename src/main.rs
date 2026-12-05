@@ -1,5 +1,6 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
+<<<<<<< HEAD
 mod backend;
 mod gui;
 
@@ -34,3 +35,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let _ = std::fs::remove_file(&socket);
     Ok(result?)
 }
+=======
+#[cfg(not(target_os = "android"))]
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    freeclip::desktop_main()
+}
+
+// On Android the entry point is `android_main` in lib.rs. This empty `main`
+// only keeps a plain `cargo build` for an Android target compiling.
+#[cfg(target_os = "android")]
+fn main() {}
+>>>>>>> dbbd3e0 (More Features & Android support!)

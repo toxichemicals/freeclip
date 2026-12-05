@@ -1,1 +1,8 @@
 /target
+<<<<<<< HEAD
+=======
+/android-host-bfiles/libc++_shared.so
+/android-host-bfiles/android-*.jar
+/android-host-bfiles/r8.jar
+/android-host-bfiles/d8
+>>>>>>> dbbd3e0 (More Features & Android support!)

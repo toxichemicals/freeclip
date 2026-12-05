@@ -1,5 +1,6 @@
 [package]
 name = "freeclip"
+<<<<<<< HEAD
 version = "1.1.0"
 edition = "2021"
 description = "Audio-only recorder and replay clipper with global hotkeys"
@@ -14,6 +15,40 @@ opusic-sys = "0.7.9"
 cpal = "0.15"
 chrono = "0.4"
 dirs = "5"
+=======
+version = "1.2.0"
+edition = "2021"
+description = "Audio-only recorder and replay clipper with global hotkeys"
+
+[workspace]
+members = ["xtask"]
+
+[dependencies]
+eframe = "0.29"
+# Builds libopus from source and links it statically (needs CMake and a C compiler).
+opusic-sys = "0.7.9"
+
+# Wayland/X11/Windows/macOS only: there are no global hotkeys on Android.
+[target.'cfg(not(target_os = "android"))'.dependencies]
+global-hotkey = "0.6"
+
+[target.'cfg(windows)'.dependencies]
+dirs = "5"
+
+# cpal is the capture backend on both: WASAPI on Windows, Oboe on Android.
+[target.'cfg(any(windows, target_os = "android"))'.dependencies]
+cpal = "0.15"
+chrono = "0.4"
+
+[target.'cfg(target_os = "android")'.dependencies]
+# Adds to the `eframe` entry above on Android only.
+eframe = { version = "0.29", features = ["android-native-activity"] }
+winit = { version = "0.30", features = ["android-native-activity"] }
+android-activity = { version = "0.6", features = ["native-activity"] }
+android_logger = "0.14"
+log = "0.4"
+jni = "0.21"
+>>>>>>> dbbd3e0 (More Features & Android support!)
 
 [profile.release]
 lto = "thin"
@@ -21,4 +56,8 @@ strip = true
 
 [lints.rust]
 # `standalone` is set by the dependency-free test command in the README.
+<<<<<<< HEAD
 unexpected_cfgs = { level = "warn", check-cfg = ["cfg(standalone)"] }
+=======
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(standalone)"] }
+>>>>>>> dbbd3e0 (More Features & Android support!)
