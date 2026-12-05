@@ -44,7 +44,7 @@ Windows:
 - Keep the program running (minimized is fine). Closing the window quits and
   finalizes any recording in progress.
 - Wayland does not let applications grab global hotkeys. Bind the commands
-  `audiorec record`, `stop`, `clip`, `replay` (use the full path to the binary)
+  `freeclip record`, `stop`, `clip`, `replay` (use the full path to the binary)
   in your desktop's keyboard settings.
 - Linux "All desktop audio" mixes every output sink that exists when capture
   starts. A sink plugged in later is picked up after you stop and start again.
