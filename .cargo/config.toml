@@ -1,12 +1,6 @@
-<<<<<<< HEAD
-# No Visual C++ redistributable needed on the machines that run the .exe.
-[target.'cfg(all(windows, target_env = "msvc"))']
-rustflags = ["-C", "target-feature=+crt-static"]
-=======
 [alias]
 xtask = "run --quiet --package xtask --"
 
 # No Visual C++ redistributable needed on the machines that run the .exe.
 [target.'cfg(all(windows, target_env = "msvc"))']
 rustflags = ["-C", "target-feature=+crt-static"]
->>>>>>> dbbd3e0 (More Features & Android support!)

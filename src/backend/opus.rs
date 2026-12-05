@@ -217,11 +217,7 @@ impl Encoder {
         head.extend([0, 0, 0]); // output gain, channel mapping family
         ogg.page(&[head], 0, BEGIN).map_err(fail)?;
 
-<<<<<<< HEAD
-        let vendor = b"audiorec";
-=======
         let vendor = b"freeclip";
->>>>>>> dbbd3e0 (More Features & Android support!)
         let mut tags = b"OpusTags".to_vec();
         tags.extend((vendor.len() as u32).to_le_bytes());
         tags.extend(vendor);
@@ -240,14 +236,11 @@ impl Encoder {
         })
     }
 
-<<<<<<< HEAD
-=======
     /// Frames written so far (the length of the audio, at 48 kHz).
     pub fn frames(&self) -> u64 {
         self.frames_in
     }
 
->>>>>>> dbbd3e0 (More Features & Android support!)
     /// Add interleaved stereo samples.
     pub fn write(&mut self, samples: &[f32]) -> Result<(), String> {
         self.frames_in += (samples.len() / CHANNELS) as u64;
@@ -307,11 +300,7 @@ mod tests {
 
     #[test]
     fn writes_files_of_awkward_lengths() {
-<<<<<<< HEAD
-        let dir = std::env::temp_dir().join(format!("audiorec-opus-{}", std::process::id()));
-=======
         let dir = std::env::temp_dir().join(format!("freeclip-opus-{}", std::process::id()));
->>>>>>> dbbd3e0 (More Features & Android support!)
         for frames in [0, 1, FRAME, FRAME * PAGE_PACKETS, FRAME * 120 + 7] {
             let mut e = Encoder::start(reserve(&dir, "t").unwrap()).unwrap();
             for chunk in vec![0.1f32; frames * CHANNELS].chunks(1234 * CHANNELS) {
@@ -326,8 +315,4 @@ mod tests {
         }
         fs::remove_dir_all(dir).unwrap();
     }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> dbbd3e0 (More Features & Android support!)

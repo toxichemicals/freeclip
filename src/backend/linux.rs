@@ -87,11 +87,7 @@ impl Capture {
             .args(["--raw", "--format=float32le", "--latency-msec=20"])
             .arg(format!("--rate={RATE}"))
             .arg(format!("--channels={CHANNELS}"))
-<<<<<<< HEAD
-            .arg("--client-name=audiorec")
-=======
             .arg("--client-name=freeclip")
->>>>>>> dbbd3e0 (More Features & Android support!)
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::null());

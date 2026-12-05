@@ -1,12 +1,7 @@
 # freeclip
 
-<<<<<<< HEAD
-Audio-only recorder and replay clipper for Linux and Windows. Output is Opus
-(48 kHz stereo, 128 kbit/s) in your Downloads folder.
-=======
 Audio-only recorder and replay clipper for Linux, Windows and Android. Output
 is Opus (48 kHz stereo, 128 kbit/s).
->>>>>>> dbbd3e0 (More Features & Android support!)
 
 | Default | Action |
 |---|---|
@@ -15,10 +10,6 @@ is Opus (48 kHz stereo, 128 kbit/s).
 | Alt+K | Turn the replay buffer on or off |
 | Alt+J | Save the last 30 seconds (replay buffer must be on) |
 
-<<<<<<< HEAD
-The microphone and desktop audio are mixed into one track. Either can be set to
-"None". Recording and the replay buffer can run at the same time.
-=======
 On Linux and Windows the microphone and desktop audio are mixed into one track
 and either can be set to "None". Recording and the replay buffer can run at the
 same time. Android has the same buttons, with the limits listed below.
@@ -53,57 +44,31 @@ freeclip writes; mono or stereo files from other tools work too).
 Tap a clip to select it and put the playhead where you tapped. Drag along the
 ruler to select a range. Drag a clip to move it; dropping it on another clip
 moves it to a free lane, so the two overlap. Zoom with - / + / Fit.
->>>>>>> dbbd3e0 (More Features & Android support!)
 
 ## Requirements
 
 - Rust (stable), from https://rustup.rs
-<<<<<<< HEAD
-- ffmpeg with libopus, on PATH or next to the audiorec executable
-=======
 - CMake and a C compiler (libopus is built from source)
 - ffmpeg with libopus, on PATH or next to the executable
->>>>>>> dbbd3e0 (More Features & Android support!)
 - Linux: `pactl` and `parec` (PulseAudio, or PipeWire with pipewire-pulse)
 
 Debian/Ubuntu:
 
-<<<<<<< HEAD
-    sudo apt install ffmpeg pulseaudio-utils build-essential pkg-config \
-=======
     sudo apt install ffmpeg pulseaudio-utils build-essential cmake pkg-config \
->>>>>>> dbbd3e0 (More Features & Android support!)
         libx11-dev libxkbcommon-dev libxkbcommon-x11-0 libgl1-mesa-dev
 
 Fedora (ffmpeg-free includes libopus):
 
-<<<<<<< HEAD
-    sudo dnf install ffmpeg-free pulseaudio-utils gcc pkgconf-pkg-config \
-=======
     sudo dnf install ffmpeg-free pulseaudio-utils gcc cmake pkgconf-pkg-config \
->>>>>>> dbbd3e0 (More Features & Android support!)
         libX11-devel libxkbcommon-devel libxkbcommon-x11 mesa-libGL-devel
 
 Arch Linux:
 
-<<<<<<< HEAD
-    sudo pacman -S --needed ffmpeg libpulse base-devel pkgconf \
-=======
     sudo pacman -S --needed ffmpeg libpulse base-devel cmake pkgconf \
->>>>>>> dbbd3e0 (More Features & Android support!)
         libx11 libxkbcommon libxkbcommon-x11 libglvnd mesa
 
 Windows:
 
-<<<<<<< HEAD
-    winget install Gyan.FFmpeg
-    (Rust's installer will offer the Visual Studio C++ build tools.)
-
-## Build and run
-
-    cargo build --release
-    ./target/release/audiorec          # Windows: target\release\audiorec.exe
-=======
     winget install Gyan.FFmpeg Kitware.CMake
     (Rust's installer will offer the Visual Studio C++ build tools.)
 
@@ -181,7 +146,6 @@ Debug-signed APKs are fine for sideloading. To sign with your own key, set
   hides that folder from most file managers; use
   `adb pull /sdcard/Android/data/dev.freeclip.recorder/files/Recordings`).
 - Settings live in the app's private storage.
->>>>>>> dbbd3e0 (More Features & Android support!)
 
 ## Notes
 
@@ -196,14 +160,6 @@ Debug-signed APKs are fine for sideloading. To sign with your own key, set
   modules), pick one sink instead, or the sound may be doubled.
 - Windows records the current default output device. After switching outputs,
   stop and start capture again.
-<<<<<<< HEAD
-- Settings live in `~/.config/audiorec/config.txt` or
-  `%APPDATA%\audiorec\config.txt`.
-
-## Tests (Linux, no crates needed)
-
-    rustc --edition 2021 --test src/backend/mod.rs -o /tmp/audiorec-tests && /tmp/audiorec-tests
-=======
 - Settings live in `~/.config/freeclip/config.txt` or
   `%APPDATA%\freeclip\config.txt`.
 
@@ -211,4 +167,3 @@ Debug-signed APKs are fine for sideloading. To sign with your own key, set
 
     rustc --edition 2021 --test --cfg standalone src/backend/mod.rs -o /tmp/freeclip-tests \
         -C link-arg=/path/to/libopus.so && /tmp/freeclip-tests
->>>>>>> dbbd3e0 (More Features & Android support!)

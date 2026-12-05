@@ -8,10 +8,7 @@ use std::path::{Path, PathBuf};
 pub enum Desktop {
     Off,
     /// Linux: every output sink. Windows: the default output device.
-<<<<<<< HEAD
-=======
     /// Android: the audio other apps play.
->>>>>>> dbbd3e0 (More Features & Android support!)
     All,
     /// Linux only: one sink, identified by its monitor source name.
     Sink(String),
@@ -21,14 +18,9 @@ pub enum Desktop {
 pub struct Settings {
     /// None = do not record a microphone. Some("default") = system default.
     pub mic: Option<String>,
-<<<<<<< HEAD
-    pub desktop: Desktop,
-    /// Hotkey strings, in the order of `Action::ALL`.
-=======
     /// On Android, anything but Off records other apps' audio (Android 10+).
     pub desktop: Desktop,
     /// Hotkey strings, in the order of `Action::ALL`. Unused on Android.
->>>>>>> dbbd3e0 (More Features & Android support!)
     pub hotkeys: [String; 4],
 }
 
@@ -36,15 +28,11 @@ impl Default for Settings {
     fn default() -> Self {
         Settings {
             mic: Some("default".into()),
-<<<<<<< HEAD
-            desktop: Desktop::All,
-=======
             desktop: if cfg!(target_os = "android") {
                 Desktop::Off
             } else {
                 Desktop::All
             },
->>>>>>> dbbd3e0 (More Features & Android support!)
             hotkeys: ["alt+g", "alt+h", "alt+j", "alt+k"].map(String::from),
         }
     }
@@ -112,13 +100,10 @@ impl Settings {
 }
 
 pub fn path() -> PathBuf {
-<<<<<<< HEAD
-=======
     // Android has no $HOME or $XDG_CONFIG_HOME; use the app's private folder.
     #[cfg(target_os = "android")]
     let base = Some(super::android::files_dir());
     #[cfg(not(target_os = "android"))]
->>>>>>> dbbd3e0 (More Features & Android support!)
     let base = if cfg!(windows) {
         std::env::var_os("APPDATA").map(PathBuf::from)
     } else {
@@ -127,12 +112,6 @@ pub fn path() -> PathBuf {
             .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))
     };
     base.unwrap_or_else(|| PathBuf::from("."))
-<<<<<<< HEAD
-        .join("audiorec")
-        .join("config.txt")
-}
-
-=======
         .join("freeclip")
         .join("config.txt")
 }
@@ -142,7 +121,6 @@ pub fn history_path() -> PathBuf {
     path().with_file_name("history.txt")
 }
 
->>>>>>> dbbd3e0 (More Features & Android support!)
 #[cfg(test)]
 mod tests {
     use super::*;
