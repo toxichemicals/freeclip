@@ -1,4 +1,4 @@
-# audiorec
+# freeclip
 
 Audio-only recorder and replay clipper for Linux and Windows. Output is Opus
 (48 kHz stereo, 128 kbit/s) in your Downloads folder.
