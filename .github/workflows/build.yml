@@ -1,0 +1,208 @@
+# Builds freeclip for Linux, Windows and Android (all arches).
+#
+#   - every push to main, every pull request, and manual runs: build everything
+#     and keep the results as workflow artifacts
+#   - pushing a tag like v1.1.0: the same, then publish a GitHub release with
+#     each file plus one freeclip-<tag>-all.zip
+#
+# Release:   git tag v1.1.0 && git push origin v1.1.0
+# The tag must match `version` in Cargo.toml (checked in the release job).
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  NDK_VERSION: "27.0.12077973"
+  BUILD_TOOLS: "34.0.0"
+  PLATFORM: "34"
+
+jobs:
+  # The dependency-free test command from the README.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install libopus
+        run: sudo apt-get update && sudo apt-get install -y libopus-dev
+      - name: Install Rust
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: Run tests
+        run: |
+          rustc --edition 2021 --test --cfg standalone src/backend/mod.rs \
+            -o "$RUNNER_TEMP/freeclip-tests" -C link-arg=-lopus
+          "$RUNNER_TEMP/freeclip-tests"
+
+  # Zig cross-compiles against glibc 2.28, so the binaries run on old distros.
+  linux:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, triple: x86_64-unknown-linux-gnu }
+          - { arch: x86, triple: i686-unknown-linux-gnu }
+          - { arch: aarch64, triple: aarch64-unknown-linux-gnu }
+          - { arch: arm, triple: armv7-unknown-linux-gnueabihf }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --target ${{ matrix.triple }}
+          rustup default stable
+      # The pip package also installs Zig. Pin a version here once it works.
+      - name: Install cargo-zigbuild
+        run: pip install cargo-zigbuild
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: linux-${{ matrix.arch }}
+      - name: Build
+        run: cargo zigbuild -p freeclip --release --target ${{ matrix.triple }}.2.28
+      - name: Collect
+        run: |
+          mkdir dist
+          cp target/${{ matrix.triple }}/release/freeclip dist/freeclip-linux-${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: freeclip-linux-${{ matrix.arch }}
+          path: dist/*
+          retention-days: 14
+
+  # Windows from Linux too, through xtask (which uses Zig for these targets).
+  windows:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, triple: x86_64-pc-windows-gnu }
+          - { arch: x86, triple: i686-pc-windows-gnu }
+          - { arch: aarch64, triple: aarch64-pc-windows-gnullvm }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --target ${{ matrix.triple }}
+          rustup default stable
+      - name: Install cargo-zigbuild
+        run: pip install cargo-zigbuild
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: windows-${{ matrix.arch }}
+      - name: Build
+        run: cargo xtask build ${{ matrix.triple }}
+      - name: Collect
+        run: |
+          mkdir dist
+          cp target/${{ matrix.triple }}/release/freeclip.exe dist/freeclip-windows-${{ matrix.arch }}.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: freeclip-windows-${{ matrix.arch }}
+          path: dist/*
+          retention-days: 14
+
+  # Android with a real NDK, through xtask.
+  android:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: aarch64, triple: aarch64-linux-android, abi: arm64-v8a }
+          - { arch: arm, triple: armv7-linux-androideabi, abi: armeabi-v7a }
+          - { arch: x86_64, triple: x86_64-linux-android, abi: x86_64 }
+          - { arch: x86, triple: i686-linux-android, abi: x86 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --target ${{ matrix.triple }}
+          rustup default stable
+      - name: Install Android SDK pieces
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "ndk;$NDK_VERSION" "build-tools;$BUILD_TOOLS" "platforms;android-$PLATFORM"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+          echo "ANDROID_JAR=$ANDROID_HOME/platforms/android-$PLATFORM/android.jar" >> "$GITHUB_ENV"
+      # Optional. Without these secrets the APK is signed with a debug key that
+      # is generated fresh on every run, so users could not update in place.
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            echo "ANDROID_KEYSTORE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+            echo "ANDROID_KEYSTORE_PASS=$KS_PASS" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: signing with a throwaway debug key"
+          fi
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: android-${{ matrix.arch }}
+      - name: Build
+        run: cargo xtask build ${{ matrix.triple }}
+      - name: Collect
+        run: |
+          mkdir dist
+          cp target/apk/freeclip-${{ matrix.abi }}.apk dist/freeclip-android-${{ matrix.arch }}.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: freeclip-android-${{ matrix.arch }}
+          path: dist/*
+          retention-days: 14
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, linux, windows, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag must match Cargo.toml
+        run: |
+          version=$(sed -n 's/^version *= *"\(.*\)"/\1/p' Cargo.toml | head -n 1)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match Cargo.toml version $version"
+            exit 1
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: freeclip-*
+          merge-multiple: true
+      - name: Zip everything
+        run: |
+          cd dist
+          chmod +x freeclip-linux-*   # artifacts lose the executable bit
+          ls -l
+          zip -9 -q "freeclip-$GITHUB_REF_NAME-all.zip" freeclip-linux-* freeclip-windows-* freeclip-android-*
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes
