@@ -1,0 +1,18 @@
+[package]
+name = "freeclip"
+version = "0.1.0"
+edition = "2021"
+description = "Audio-only recorder and replay clipper with global hotkeys"
+
+[dependencies]
+eframe = "0.29"
+global-hotkey = "0.6"
+
+[target.'cfg(windows)'.dependencies]
+cpal = "0.15"
+chrono = "0.4"
+dirs = "5"
+
+[profile.release]
+lto = "thin"
+strip = true
