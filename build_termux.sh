@@ -31,9 +31,8 @@ export PATH
 # Never inherit these: they would break the native builds.
 unset RUSTC_BOOTSTRAP CARGO_UNSTABLE_BUILD_STD
 
-ALL_TARGETS="linux-x86_64 linux-x86 linux-aarch64 linux-arm windows-x86_64 windows-x86 windows-aarch64 android-aarch64 android-arm android-x86_64 android-x86"
+ALL_TARGETS="linux-x86_64 linux-aarch64 windows-x86_64 windows-x86 android-aarch64 android-arm android-x86_64 android-x86"
 BUILD_STD="std,panic_abort"
-GLIBC=2.28
 BF="$PWD/android-host-bfiles"
 API=${ANDROID_PLATFORM_API:-34}
 
@@ -56,9 +55,9 @@ TARGET:  all | OS | OS-ARCH        (case-insensitive)
 
   all         every target below, then one max-compressed .zip in dist/
   linux       every Linux arch (same for windows, android)
-  linux-x86   one target
+  linux-arm64 one target
 
-Targets: linux-{x86_64,x86,aarch64,arm}  windows-{x86_64,x86,aarch64}
+Targets: linux-{x86_64,aarch64}  windows-{x86_64,x86}
          android-{aarch64,arm,x86_64,x86}
 
 --debug  debug profile        --zip   also zip the results (implied by all)
@@ -106,12 +105,9 @@ expand() {
 triple_for() {
     case "$1" in
         linux-x86_64)    echo x86_64-unknown-linux-gnu ;;
-        linux-x86)       echo i686-unknown-linux-gnu ;;
         linux-aarch64)   echo aarch64-unknown-linux-gnu ;;
-        linux-arm)       echo armv7-unknown-linux-gnueabihf ;;
         windows-x86_64)  echo x86_64-pc-windows-gnu ;;
         windows-x86)     echo i686-pc-windows-gnu ;;
-        windows-aarch64) echo aarch64-pc-windows-gnullvm ;;
         android-aarch64) echo aarch64-linux-android ;;
         android-arm)     echo armv7-linux-androideabi ;;
         android-x86_64)  echo x86_64-linux-android ;;
@@ -170,11 +166,9 @@ fi
 if [ "$DEBUG" = 1 ]; then
     profile=debug
     dbg=--debug
-    relflag=
 else
     profile=release
     dbg=
-    relflag=--release
 fi
 
 # ------------------------------------------------------------------ helpers
@@ -314,14 +308,8 @@ build_one() {
         ;;
     linux|windows)
         zig_setup || return 1
-        if [ "$triple" = armv7-unknown-linux-gnueabihf ]; then
-            # xtask only pins glibc for triples ending in linux-gnu.
-            env RUSTC_BOOTSTRAP=1 CARGO_UNSTABLE_BUILD_STD="$BUILD_STD" \
-                cargo zigbuild -p freeclip --target "$triple.$GLIBC" $relflag || return 1
-        else
-            env RUSTC_BOOTSTRAP=1 CARGO_UNSTABLE_BUILD_STD="$BUILD_STD" \
-                "$XTASK" build "$triple" $dbg || return 1
-        fi
+        env RUSTC_BOOTSTRAP=1 CARGO_UNSTABLE_BUILD_STD="$BUILD_STD" \
+            "$XTASK" build "$triple" $dbg || return 1
         if [ "$os" = windows ]; then
             out="freeclip-windows-$arch.exe"
             cp "target/$triple/$profile/freeclip.exe" "dist/$out" || return 1

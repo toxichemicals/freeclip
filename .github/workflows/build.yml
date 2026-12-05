@@ -53,9 +53,7 @@ jobs:
       matrix:
         include:
           - { arch: x86_64, triple: x86_64-unknown-linux-gnu }
-          - { arch: x86, triple: i686-unknown-linux-gnu }
           - { arch: aarch64, triple: aarch64-unknown-linux-gnu }
-          - { arch: arm, triple: armv7-unknown-linux-gnueabihf }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -92,7 +90,6 @@ jobs:
         include:
           - { arch: x86_64, triple: x86_64-pc-windows-gnu }
           - { arch: x86, triple: i686-pc-windows-gnu }
-          - { arch: aarch64, triple: aarch64-pc-windows-gnullvm }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -155,7 +152,15 @@ jobs:
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
         run: |
           if [ -n "$KS_B64" ]; then
-            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            # Drop any whitespace or newlines a copy-paste may have added.
+            printf '%s' "$KS_B64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/release.keystore" || {
+              echo "::error::ANDROID_KEYSTORE_BASE64 is not valid base64. Re-create it from: base64 -w0 release.keystore"
+              exit 1
+            }
+            keytool -list -keystore "$RUNNER_TEMP/release.keystore" -storepass "$KS_PASS" > /dev/null || {
+              echo "::error::The keystore decoded but would not open: wrong ANDROID_KEYSTORE_PASS, or a corrupted secret"
+              exit 1
+            }
             echo "ANDROID_KEYSTORE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
             echo "ANDROID_KEYSTORE_PASS=$KS_PASS" >> "$GITHUB_ENV"
           else
