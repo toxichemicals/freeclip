@@ -1,0 +1,462 @@
+name	version	authors	repository	license	license_file	description
+ab_glyph	0.2.32	Alex Butler <alexheretic@gmail.com>	https://github.com/alexheretic/ab-glyph	Apache-2.0		API for loading, scaling, positioning and rasterizing OpenType font glyphs.
+ab_glyph_rasterizer	0.1.10	Alex Butler <alexheretic@gmail.com>	https://github.com/alexheretic/ab-glyph	Apache-2.0		Coverage rasterization for lines, quadratic & cubic beziers
+accesskit	0.16.3	The AccessKit contributors	https://github.com/AccessKit/accesskit	Apache-2.0 OR MIT		UI accessibility infrastructure across platforms
+accesskit_atspi_common	0.9.3	The AccessKit contributors	https://github.com/AccessKit/accesskit	Apache-2.0 OR MIT		AccessKit UI accessibility infrastructure: core AT-SPI translation layer
+accesskit_consumer	0.24.3	The AccessKit contributors	https://github.com/AccessKit/accesskit	Apache-2.0 OR MIT		AccessKit consumer library (internal)
+accesskit_macos	0.17.4	The AccessKit contributors	https://github.com/AccessKit/accesskit	Apache-2.0 OR MIT		AccessKit UI accessibility infrastructure: macOS adapter
+accesskit_unix	0.12.3	The AccessKit contributors	https://github.com/AccessKit/accesskit	Apache-2.0 OR MIT		AccessKit UI accessibility infrastructure: Linux adapter
+accesskit_windows	0.23.2	The AccessKit contributors	https://github.com/AccessKit/accesskit	Apache-2.0 OR MIT		AccessKit UI accessibility infrastructure: Windows adapter
+accesskit_winit	0.22.4	The AccessKit contributors	https://github.com/AccessKit/accesskit	Apache-2.0		AccessKit UI accessibility infrastructure: winit adapter
+adler2	2.0.1	Jonas Schievink <jonasschievink@gmail.com>|oyvindln <oyvindln@users.noreply.github.com>	https://github.com/oyvindln/adler2	0BSD OR Apache-2.0 OR MIT		A simple clean-room implementation of the Adler-32 checksum
+ahash	0.8.16	Tom Kaitchuck <Tom.Kaitchuck@gmail.com>	https://github.com/tkaitchuck/ahash	Apache-2.0 OR MIT		A non-cryptographic hash function using AES-NI for high performance
+aho-corasick	1.1.5	Andrew Gallant <jamslam@gmail.com>	https://github.com/BurntSushi/aho-corasick	MIT OR Unlicense		Fast multiple substring searching.
+alsa	0.9.1	David Henningsson <coding@diwic.se>	https://github.com/diwic/alsa-rs	Apache-2.0 OR MIT		Thin but safe wrappers for ALSA (Linux sound API)
+alsa-sys	0.3.1	Pierre Krieger <pierre.krieger1708@gmail.com>|David Henningsson <coding@diwic.se>	https://github.com/diwic/alsa-sys	MIT		FFI bindings for the ALSA project (Advanced Linux Sound Architecture)
+android-activity	0.6.1		https://github.com/rust-mobile/android-activity	Apache-2.0 OR MIT		Glue for building Rust applications on Android with NativeActivity or GameActivity
+android-properties	0.2.2	Mikhail Lappo <mikhail.lappo@esrlabs.com>	https://github.com/miklelappo/android-properties	MIT		Rust-based Android properties wrapper
+android_log-sys	0.3.2	The android_log_sys Developers	https://github.com/rust-mobile/android_log-sys-rs	Apache-2.0 OR MIT		FFI bindings to Android log Library.
+android_logger	0.14.1	The android_logger Developers	https://github.com/rust-mobile/android_logger-rs	Apache-2.0 OR MIT		A logging implementation for `log` which hooks to android log output.
+android_system_properties	0.1.7	Nicolas Silva <nical@fastmail.com>	https://github.com/nical/android_system_properties	Apache-2.0 OR MIT		Minimal Android system properties wrapper
+arboard	3.7.0		https://github.com/1Password/arboard	Apache-2.0 OR MIT		Image and text handling for the OS clipboard.
+arrayref	0.3.9	David Roundy <roundyd@physics.oregonstate.edu>	https://github.com/droundy/arrayref	BSD-2-Clause		Macros to take array references of slices
+arrayvec	0.7.9	bluss	https://github.com/bluss/arrayvec	Apache-2.0 OR MIT		A vector with fixed capacity, backed by an array (it can be stored on the stack too). Implements fixed capacity ArrayVec and ArrayString.
+as-raw-xcb-connection	1.0.1		https://github.com/psychon/as-raw-xcb-connection	Apache-2.0 OR MIT		Trait to facilitate interoperatibility with libxcb C API
+ash	0.38.0+1.3.281	Maik Klein <maikklein@googlemail.com>|Benjamin Saunders <ben.e.saunders@gmail.com>|Marijn Suijten <marijn@traverseresearch.nl>	https://github.com/ash-rs/ash	Apache-2.0 OR MIT		Vulkan bindings for Rust
+async-broadcast	0.7.2	Stjepan Glavina <stjepang@gmail.com>|Yoshua Wuyts <yoshuawuyts@gmail.com>|Zeeshan Ali Khan <zeeshanak@gnome.org>	https://github.com/smol-rs/async-broadcast	Apache-2.0 OR MIT		Async broadcast channels
+async-channel	2.5.0	Stjepan Glavina <stjepang@gmail.com>	https://github.com/smol-rs/async-channel	Apache-2.0 OR MIT		Async multi-producer multi-consumer channel
+async-executor	1.14.1	Stjepan Glavina <stjepang@gmail.com>|John Nunley <dev@notgull.net>	https://github.com/smol-rs/async-executor	Apache-2.0 OR MIT		Async executor
+async-fs	2.2.0	Stjepan Glavina <stjepang@gmail.com>	https://github.com/smol-rs/async-fs	Apache-2.0 OR MIT		Async filesystem primitives
+async-io	2.6.0	Stjepan Glavina <stjepang@gmail.com>	https://github.com/smol-rs/async-io	Apache-2.0 OR MIT		Async I/O and timers
+async-lock	3.5.0	Stjepan Glavina <stjepang@gmail.com>	https://github.com/smol-rs/async-lock	Apache-2.0 OR MIT		Async synchronization primitives
+async-process	2.5.0	Stjepan Glavina <stjepang@gmail.com>	https://github.com/smol-rs/async-process	Apache-2.0 OR MIT		Async interface for working with processes
+async-recursion	1.2.0	Robert Usher <266585+dcchut@users.noreply.github.com>	https://github.com/dcchut/async-recursion	Apache-2.0 OR MIT		Recursion for async functions
+async-signal	0.2.14	John Nunley <dev@notgull.net>	https://github.com/smol-rs/async-signal	Apache-2.0 OR MIT		Async signal handling
+async-task	4.8.0	Stjepan Glavina <stjepang@gmail.com>	https://github.com/smol-rs/async-task	Apache-2.0 OR MIT		Task abstraction for building executors
+async-trait	0.1.92	David Tolnay <dtolnay@gmail.com>	https://github.com/dtolnay/async-trait	Apache-2.0 OR MIT		Type erasure for async trait methods
+atomic-waker	1.1.2	Stjepan Glavina <stjepang@gmail.com>|Contributors to futures-rs	https://github.com/smol-rs/atomic-waker	Apache-2.0 OR MIT		A synchronization primitive for task wakeup
+atspi	0.22.0	Michael Connor Buchan <mikey@blindcomputing.org>|Tait Hoyem <tait@tait.tech>|Alberto Tirla <albertotirla@gmail.com>|DataTriny <datatriny@gmail.com>|Luuk van der Duim <luukvanderduim@gmail.com>	https://github.com/odilia-app/atspi	Apache-2.0 OR MIT		Pure-Rust, zbus-based AT-SPI2 protocol implementation.
+atspi-common	0.6.0		https://github.com/odilia-app/atspi	Apache-2.0 OR MIT		Primitive types used for sending and receiving Linux accessibility events.
+atspi-connection	0.6.0		https://github.com/odilia-app/atspi/	Apache-2.0 OR MIT		A method of connecting, querying, sending and receiving over AT-SPI.
+atspi-proxies	0.6.0		https://github.com/odilia-app/atspi	Apache-2.0 OR MIT		AT-SPI2 proxies to query or manipulate UI objects
+autocfg	1.5.1	Josh Stone <cuviper@gmail.com>	https://github.com/cuviper/autocfg	Apache-2.0 OR MIT		Automatic cfg for Rust compiler features
+bindgen	0.72.1	Jyun-Yan You <jyyou.tw@gmail.com>|Emilio Cobos Álvarez <emilio@crisal.io>|Nick Fitzgerald <fitzgen@gmail.com>|The Servo project developers	https://github.com/rust-lang/rust-bindgen	BSD-3-Clause		Automatically generates Rust FFI bindings to C and C++ libraries.
+bit-set	0.6.0	Alexis Beingessner <a.beingessner@gmail.com>	https://github.com/contain-rs/bit-set	Apache-2.0 OR MIT		A set of bits
+bit-vec	0.7.0	Alexis Beingessner <a.beingessner@gmail.com>	https://github.com/contain-rs/bit-vec	Apache-2.0 OR MIT		A vector of bits
+bitflags	1.3.2	The Rust Project Developers	https://github.com/bitflags/bitflags	Apache-2.0 OR MIT		A macro to generate structures which behave like bitflags.
+bitflags	2.13.2	The Rust Project Developers	https://github.com/bitflags/bitflags	Apache-2.0 OR MIT		A macro to generate structures which behave like bitflags.
+block	0.1.6	Steven Sheldon	http://github.com/SSheldon/rust-block	MIT		Rust interface for Apple's C language extension of blocks.
+block-buffer	0.10.4	RustCrypto Developers	https://github.com/RustCrypto/utils	Apache-2.0 OR MIT		Buffer type for block processing of data
+block2	0.5.1	Steven Sheldon|Mads Marquart <mads@marquart.dk>	https://github.com/madsmtm/objc2	MIT		Apple's C language extension of blocks
+blocking	1.7.0		https://github.com/smol-rs/blocking	Apache-2.0 OR MIT		A thread pool for isolating blocking I/O in async programs
+bumpalo	3.20.4	Nick Fitzgerald <fitzgen@gmail.com>	https://github.com/fitzgen/bumpalo	Apache-2.0 OR MIT		A fast bump allocation arena for Rust.
+bytemuck	1.25.2	Lokathor <zefria@gmail.com>	https://github.com/Lokathor/bytemuck	Apache-2.0 OR MIT OR Zlib		A crate for mucking around with piles of bytes.
+bytemuck_derive	1.12.1	Lokathor <zefria@gmail.com>	https://github.com/Lokathor/bytemuck	Apache-2.0 OR MIT OR Zlib		derive proc-macros for `bytemuck`
+byteorder-lite	0.1.0		https://github.com/image-rs/byteorder-lite	MIT OR Unlicense		Library for reading/writing numbers in big-endian and little-endian.
+bytes	1.12.2	Carl Lerche <me@carllerche.com>|Sean McArthur <sean@seanmonstar.com>	https://github.com/tokio-rs/bytes	MIT		Types and traits for working with bytes
+calloop	0.13.0	Elinor Berger <elinor@safaradeg.net>	https://github.com/Smithay/calloop	MIT		A callback-based event loop
+calloop	0.14.5	Elinor Berger <elinor@safaradeg.net>	https://github.com/Smithay/calloop	MIT		A callback-based event loop
+calloop-wayland-source	0.3.0	Kirill Chibisov <contact@kchibisov.com>	https://github.com/smithay/calloop-wayland-source	MIT		A wayland-rs client event source for callloop
+calloop-wayland-source	0.4.1	Kirill Chibisov <contact@kchibisov.com>	https://github.com/smithay/calloop-wayland-source	MIT		A wayland-rs client event source for callloop
+cc	1.13.0		https://github.com/rust-lang/cc-rs	Apache-2.0 OR MIT		A build-time dependency for Cargo build scripts to assist in invoking the native C compiler to compile native C code into a static archive to be linked into Rust code.
+cesu8	1.1.0	Eric Kidd <git@randomhacks.net>	https://github.com/emk/cesu8-rs	Apache-2.0 OR MIT		Convert to and from CESU-8 encoding (similar to UTF-8)
+cexpr	0.6.0	Jethro Beekman <jethro@jbeekman.nl>	https://github.com/jethrogb/rust-cexpr	Apache-2.0 OR MIT		A C expression parser and evaluator
+cfg-if	1.0.5	Alex Crichton <alex@alexcrichton.com>	https://github.com/rust-lang/cfg-if	Apache-2.0 OR MIT		A macro to ergonomically define an item depending on a large number of #[cfg] parameters. Structured like an if-else chain, the first matching branch is the item that gets emitted.
+cfg_aliases	0.1.1	Zicklag <zicklag@katharostech.com>	https://github.com/katharostech/cfg_aliases	MIT		A tiny utility to help save you a lot of effort with long winded `#[cfg()]` checks.
+cfg_aliases	0.2.2	Zicklag <zicklag@katharostech.com>	https://github.com/katharostech/cfg_aliases	MIT		A tiny utility to help save you a lot of effort with long winded `#[cfg()]` checks.
+cgl	0.3.2	The Servo Project Developers	https://github.com/servo/cgl-rs	Apache-2.0 OR MIT		Rust bindings for CGL on Mac
+chrono	0.4.45		https://github.com/chronotope/chrono	Apache-2.0 OR MIT		Date and time library for Rust
+clang-sys	1.9.1	Kyle Mayes <kyle@mayeses.com>	https://github.com/KyleMayes/clang-sys	Apache-2.0		Rust bindings for libclang.
+clipboard-win	5.5.0	Douman <douman@gmx.se>	https://github.com/DoumanAsh/clipboard-win	BSL-1.0		Provides simple way to interact with Windows clipboard.
+cmake	0.1.58	Alex Crichton <alex@alexcrichton.com>	https://github.com/rust-lang/cmake-rs	Apache-2.0 OR MIT		A build dependency for running `cmake` to build a native library
+codespan-reporting	0.11.1	Brendan Zabarauskas <bjzaba@yahoo.com.au>	https://github.com/brendanzab/codespan	Apache-2.0		Beautiful diagnostic reporting for text-based programming languages
+com	0.6.0	Microsoft Corp.	https://github.com/microsoft/com-rs	MIT		Utilities for implementing COM Client and Servers
+com_macros	0.6.0	Microsoft Corp.	https://github.com/microsoft/com-rs	MIT		COM crate macros
+com_macros_support	0.6.0	Microsoft Corp.	https://github.com/microsoft/com-rs	MIT		Support library for COM crate macros
+combine	4.6.9	Markus Westerlind <marwes91@gmail.com>	https://github.com/Marwes/combine	MIT		Fast parser combinators on arbitrary streams with zero-copy support.
+concurrent-queue	2.5.0	Stjepan Glavina <stjepang@gmail.com>|Taiki Endo <te316e89@gmail.com>|John Nunley <dev@notgull.net>	https://github.com/smol-rs/concurrent-queue	Apache-2.0 OR MIT		Concurrent multi-producer multi-consumer queue
+core-foundation	0.9.4	The Servo Project Developers	https://github.com/servo/core-foundation-rs	Apache-2.0 OR MIT		Bindings to Core Foundation for macOS
+core-foundation-sys	0.8.7	The Servo Project Developers	https://github.com/servo/core-foundation-rs	Apache-2.0 OR MIT		Bindings to Core Foundation for macOS
+core-graphics	0.23.2	The Servo Project Developers	https://github.com/servo/core-foundation-rs	Apache-2.0 OR MIT		Bindings to Core Graphics for macOS
+core-graphics-types	0.1.3	The Servo Project Developers	https://github.com/servo/core-foundation-rs	Apache-2.0 OR MIT		Bindings for some fundamental Core Graphics types
+coreaudio-rs	0.11.3	mitchmindtree <mitchell.nordine@gmail.com>|yupferris <jake@fusetools.com>	https://github.com/RustAudio/coreaudio-rs.git	Apache-2.0 OR MIT		A friendly rust interface for Apple's CoreAudio API.
+coreaudio-sys	0.2.18	Mitchell Nordine <mitchell.nordine@gmail.com>	https://github.com/RustAudio/coreaudio-sys.git	MIT		Bindings for Apple's CoreAudio frameworks generated via rust-bindgen
+cpal	0.15.3		https://github.com/rustaudio/cpal	Apache-2.0		Low-level cross-platform audio I/O library in pure Rust.
+cpufeatures	0.2.17	RustCrypto Developers	https://github.com/RustCrypto/utils	Apache-2.0 OR MIT		Lightweight runtime CPU feature detection for aarch64, loongarch64, and x86/x86_64 targets,  with no_std support and support for mobile targets including Android and iOS
+crc32fast	1.5.6	Sam Rijs <srijs@airpost.net>|Alex Crichton <alex@alexcrichton.com>	https://github.com/srijs/rust-crc32fast	Apache-2.0 OR MIT		Fast, SIMD-accelerated CRC32 (IEEE) checksum computation
+crossbeam-channel	0.5.17		https://github.com/crossbeam-rs/crossbeam	Apache-2.0 OR MIT		Multi-producer multi-consumer channels for message passing
+crossbeam-utils	0.8.23		https://github.com/crossbeam-rs/crossbeam	Apache-2.0 OR MIT		Utilities for concurrent programming
+crypto-common	0.1.7	RustCrypto Developers	https://github.com/RustCrypto/traits	Apache-2.0 OR MIT		Common cryptographic traits
+cursor-icon	1.2.0	Kirill Chibisov <contact@kchibisov.com>	https://github.com/rust-windowing/cursor-icon	Apache-2.0 OR MIT OR Zlib		Cross platform cursor icon type
+dasp_sample	0.11.0	mitchmindtree <mitchell.nordine@gmail.com>	https://github.com/rustaudio/sample.git	Apache-2.0 OR MIT		An abstraction for audio PCM DSP samples, along with useful conversions and operations.
+digest	0.10.7	RustCrypto Developers	https://github.com/RustCrypto/traits	Apache-2.0 OR MIT		Traits for cryptographic hash functions and message authentication codes
+dirs	5.0.1	Simon Ochsenreither <simon@ochsenreither.de>	https://github.com/soc/dirs-rs	Apache-2.0 OR MIT		A tiny low-level library that provides platform-specific standard locations of directories for config, cache and other data on Linux, Windows, macOS and Redox by leveraging the mechanisms defined by the XDG base/user directory specifications on Linux, the Known Folder API on Windows, and the Standard Directory guidelines on macOS.
+dirs-sys	0.4.1	Simon Ochsenreither <simon@ochsenreither.de>	https://github.com/dirs-dev/dirs-sys-rs	Apache-2.0 OR MIT		System-level helper functions for the dirs and directories crates.
+dispatch	0.2.0	Steven Sheldon	http://github.com/SSheldon/rust-dispatch	MIT		Rust wrapper for Apple's Grand Central Dispatch.
+dispatch2	0.3.1	Mads Marquart <mads@marquart.dk>|Mary <mary@mary.zone>	https://github.com/madsmtm/objc2	Apache-2.0 OR MIT OR Zlib		Bindings and wrappers for Apple's Grand Central Dispatch (GCD)
+displaydoc	0.2.7	Jane Lusby <jlusby@yaah.dev>	https://github.com/yaahc/displaydoc	Apache-2.0 OR MIT		A derive macro for implementing the display Trait via a doc comment and string interpolation
+dlib	0.5.3	Elinor Berger <elinor@safaradeg.net>	https://github.com/elinorbgr/dlib	MIT		Helper macros for handling manually loading optional system libraries.
+document-features	0.2.12	Slint Developers <info@slint.dev>	https://github.com/slint-ui/document-features	Apache-2.0 OR MIT		Extract documentation for the feature flags from comments in Cargo.toml
+downcast-rs	1.2.1	Ashish Myles <marcianx@gmail.com>|Runji Wang <wangrunji0408@163.com>	https://github.com/marcianx/downcast-rs	Apache-2.0 OR MIT		Trait object downcasting support using only safe Rust. It supports type parameters, associated types, and type constraints.
+dpi	0.1.2		https://github.com/rust-windowing/winit	Apache-2.0 AND MIT		Types for handling UI scaling
+ecolor	0.29.1	Emil Ernerfeldt <emil.ernerfeldt@gmail.com>|Andreas Reich <reichandreas@gmx.de>	https://github.com/emilk/egui	Apache-2.0 OR MIT		Color structs and color conversion utilities
+eframe	0.29.1	Emil Ernerfeldt <emil.ernerfeldt@gmail.com>	https://github.com/emilk/egui/tree/master/crates/eframe	Apache-2.0 OR MIT		egui framework - write GUI apps that compiles to web and/or natively
+egui	0.29.1	Emil Ernerfeldt <emil.ernerfeldt@gmail.com>	https://github.com/emilk/egui	Apache-2.0 OR MIT		An easy-to-use immediate mode GUI that runs on both web and native
+egui-wgpu	0.29.1	Nils Hasenbanck <nils@hasenbanck.de>|embotech <opensource@embotech.com>|Emil Ernerfeldt <emil.ernerfeldt@gmail.com>	https://github.com/emilk/egui/tree/master/crates/egui-wgpu	Apache-2.0 OR MIT		Bindings for using egui natively using the wgpu library
+egui-winit	0.29.1	Emil Ernerfeldt <emil.ernerfeldt@gmail.com>	https://github.com/emilk/egui/tree/master/crates/egui-winit	Apache-2.0 OR MIT		Bindings for using egui with winit
+egui_glow	0.29.1	Emil Ernerfeldt <emil.ernerfeldt@gmail.com>	https://github.com/emilk/egui/tree/master/crates/egui_glow	Apache-2.0 OR MIT		Bindings for using egui natively using the glow library
+either	1.19.0		https://github.com/rayon-rs/either	Apache-2.0 OR MIT		The enum `Either` with variants `Left` and `Right` is a general purpose sum type with two cases.
+emath	0.29.1	Emil Ernerfeldt <emil.ernerfeldt@gmail.com>	https://github.com/emilk/egui/tree/master/crates/emath	Apache-2.0 OR MIT		Minimal 2D math library for GUI work
+endi	1.1.1	Zeeshan Ali Khan <zeenix@gmail.com>	https://github.com/zeenix/endi	MIT		A simple endian-handling library
+enumflags2	0.7.12	maik klein <maikklein@googlemail.com>|Maja Kądziołka <maya@compilercrim.es>	https://github.com/meithecatte/enumflags2	Apache-2.0 OR MIT		Enum-based bit flags
+enumflags2_derive	0.7.12	maik klein <maikklein@googlemail.com>|Maja Kądziołka <maya@compilercrim.es>	https://github.com/meithecatte/enumflags2	Apache-2.0 OR MIT		Do not use directly, use the reexport in the `enumflags2` crate. This allows for better compatibility across versions.
+env_filter	0.1.4		https://github.com/rust-cli/env_logger	Apache-2.0 OR MIT		Filter log events using environment variables
+epaint	0.29.1	Emil Ernerfeldt <emil.ernerfeldt@gmail.com>	https://github.com/emilk/egui/tree/master/crates/epaint	Apache-2.0 OR MIT		Minimal 2D graphics library for GUI work
+epaint_default_fonts	0.29.1	Emil Ernerfeldt <emil.ernerfeldt@gmail.com>	https://github.com/emilk/egui/tree/master/crates/epaint_default_fonts	(Apache-2.0 OR MIT) AND OFL-1.1 AND LicenseRef-UFL-1.0		Default fonts for use in epaint / egui
+equivalent	1.0.3		https://github.com/indexmap-rs/equivalent	Apache-2.0 OR MIT		Traits for key comparison in maps.
+errno	0.3.15	Chris Wong <lambda.fairy@gmail.com>|Dan Gohman <dev@sunfishcode.online>	https://github.com/lambda-fairy/rust-errno	Apache-2.0 OR MIT		Cross-platform interface to the `errno` variable.
+error-code	3.4.0	Douman <douman@gmx.se>	https://github.com/DoumanAsh/error-code	BSL-1.0		Error code
+event-listener	5.4.2	Stjepan Glavina <stjepang@gmail.com>|John Nunley <dev@notgull.net>	https://github.com/smol-rs/event-listener	Apache-2.0 OR MIT		Notify async tasks or threads
+event-listener-strategy	0.5.4	John Nunley <dev@notgull.net>	https://github.com/smol-rs/event-listener-strategy	Apache-2.0 OR MIT		Block or poll on event_listener easily
+fastrand	2.5.0	Stjepan Glavina <stjepang@gmail.com>	https://github.com/smol-rs/fastrand	Apache-2.0 OR MIT		A simple and fast random number generator
+fdeflate	0.3.7	The image-rs Developers	https://github.com/image-rs/fdeflate	Apache-2.0 OR MIT		Fast specialized deflate implementation
+find-msvc-tools	0.1.17		https://github.com/rust-lang/cc-rs	Apache-2.0 OR MIT		Find windows-specific tools, read MSVC versions from the registry and from COM interfaces
+flate2	1.1.11	Alex Crichton <alex@alexcrichton.com>|Josh Triplett <josh@joshtriplett.org>	https://github.com/rust-lang/flate2-rs	Apache-2.0 OR MIT		DEFLATE compression and decompression exposed as Read/BufRead/Write streams. Supports miniz_oxide and multiple zlib implementations. Supports zlib, gzip, and raw deflate streams.
+foldhash	0.1.5	Orson Peters <orsonpeters@gmail.com>	https://github.com/orlp/foldhash	Zlib		A fast, non-cryptographic, minimally DoS-resistant hashing algorithm.
+foreign-types	0.5.0	Steven Fackler <sfackler@gmail.com>	https://github.com/sfackler/foreign-types	Apache-2.0 OR MIT		A framework for Rust wrappers over C APIs
+foreign-types-macros	0.2.4	Steven Fackler <sfackler@gmail.com>	https://github.com/sfackler/foreign-types	Apache-2.0 OR MIT		An internal crate used by foreign-types
+foreign-types-shared	0.3.1	Steven Fackler <sfackler@gmail.com>	https://github.com/sfackler/foreign-types	Apache-2.0 OR MIT		An internal crate used by foreign-types
+form_urlencoded	1.2.3	The rust-url developers	https://github.com/servo/rust-url	Apache-2.0 OR MIT		Parser and serializer for the application/x-www-form-urlencoded syntax, as used by HTML forms.
+freeclip	1.1.0					Audio-only recorder and replay clipper with global hotkeys
+futures-core	0.3.34		https://github.com/rust-lang/futures-rs	Apache-2.0 OR MIT		The core traits and types in for the `futures` library.
+futures-io	0.3.34		https://github.com/rust-lang/futures-rs	Apache-2.0 OR MIT		The `AsyncRead`, `AsyncWrite`, `AsyncSeek`, and `AsyncBufRead` traits for the futures-rs library.
+futures-lite	2.7.0	Stjepan Glavina <stjepang@gmail.com>|Contributors to futures-rs	https://github.com/smol-rs/futures-lite	Apache-2.0 OR MIT		Futures, streams, and async I/O combinators
+futures-macro	0.3.34		https://github.com/rust-lang/futures-rs	Apache-2.0 OR MIT		The futures-rs procedural macro implementations.
+futures-sink	0.3.34		https://github.com/rust-lang/futures-rs	Apache-2.0 OR MIT		The asynchronous `Sink` trait for the futures-rs library.
+futures-task	0.3.34		https://github.com/rust-lang/futures-rs	Apache-2.0 OR MIT		Tools for working with tasks.
+futures-util	0.3.34		https://github.com/rust-lang/futures-rs	Apache-2.0 OR MIT		Common utilities and extension traits for the futures-rs library.
+generic-array	0.14.7	Bartłomiej Kamiński <fizyk20@gmail.com>|Aaron Trent <novacrazy@gmail.com>	https://github.com/fizyk20/generic-array.git	MIT		Generic types implementing functionality of arrays
+gethostname	1.1.0	Sebastian Wiesner <sebastian@swsnr.de>	https://codeberg.org/swsnr/gethostname.rs.git	Apache-2.0		gethostname for all platforms
+getrandom	0.2.17	The Rand Project Developers	https://github.com/rust-random/getrandom	Apache-2.0 OR MIT		A small cross-platform library for retrieving random data from system source
+getrandom	0.4.3	The Rand Project Developers	https://github.com/rust-random/getrandom	Apache-2.0 OR MIT		A small cross-platform library for retrieving random data from system source
+gl_generator	0.14.0	Brendan Zabarauskas <bjzaba@yahoo.com.au>|Corey Richardson|Arseny Kapoulkine	https://github.com/brendanzab/gl-rs/	Apache-2.0		Code generators for creating bindings to the Khronos OpenGL APIs.
+glob	0.3.4	The Rust Project Developers	https://github.com/rust-lang/glob	Apache-2.0 OR MIT		Support for matching file paths against Unix shell style patterns.
+global-hotkey	0.6.4		https://github.com/amrbashir/global-hotkey	Apache-2.0 OR MIT		Global hotkeys for Desktop Applications
+glow	0.13.1	Joshua Groves <josh@joshgroves.com>|Dzmitry Malyshau <kvarkus@gmail.com>	https://github.com/grovesNL/glow	Apache-2.0 OR MIT OR Zlib		GL on Whatever: a set of bindings to run GL (Open GL, OpenGL ES, and WebGL) anywhere, and avoid target-specific code.
+glow	0.14.2	Joshua Groves <josh@joshgroves.com>|Dzmitry Malyshau <kvarkus@gmail.com>	https://github.com/grovesNL/glow	Apache-2.0 OR MIT OR Zlib		GL on Whatever: a set of bindings to run GL (Open GL, OpenGL ES, and WebGL) anywhere, and avoid target-specific code.
+glutin	0.32.3	Kirill Chibisov <contact@kchibisov.com>	https://github.com/rust-windowing/glutin	Apache-2.0		Cross-platform OpenGL context provider.
+glutin-winit	0.5.0	Kirill Chibisov <contact@kchibisov.com>	https://github.com/rust-windowing/glutin	MIT		Glutin bootstrapping helpers with winit
+glutin_egl_sys	0.7.1	Kirill Chibisov <contact@kchibisov.com>	https://github.com/rust-windowing/glutin	Apache-2.0		The egl bindings for glutin
+glutin_glx_sys	0.6.1	Kirill Chibisov <contact@kchibisov.com>	https://github.com/rust-windowing/glutin	Apache-2.0		The glx bindings for glutin
+glutin_wgl_sys	0.6.1	Kirill Chibisov <contact@kchibisov.com>	https://github.com/rust-windowing/glutin	Apache-2.0		The wgl bindings for glutin
+gpu-alloc	0.6.2	Zakarum <roman@barykin.me>	https://github.com/zakarumych/gpu-alloc	Apache-2.0 OR MIT		Implementation agnostic memory allocator for Vulkan like APIs
+gpu-alloc-types	0.3.1	Zakarum <roman@barykin.me>	https://github.com/zakarumych/gpu-alloc	Apache-2.0 OR MIT		Core types of gpu-alloc crate
+gpu-allocator	0.26.0	Traverse Research <opensource@traverseresearch.nl>	https://github.com/Traverse-Research/gpu-allocator	Apache-2.0 OR MIT		Memory allocator for GPU memory in Vulkan and DirectX 12
+gpu-descriptor	0.3.2	Zakarum <zakarumych@ya.ru>	https://github.com/zakarumych/gpu-descriptor	Apache-2.0 OR MIT		Implementation agnostic descriptor allocator for Vulkan like APIs
+gpu-descriptor-types	0.2.0	Zakarum <zakarumych@ya.ru>	https://github.com/zakarumych/gpu-descriptor	Apache-2.0 OR MIT		Core types of gpu-descriptor crate
+hashbrown	0.15.5	Amanieu d'Antras <amanieu@gmail.com>	https://github.com/rust-lang/hashbrown	Apache-2.0 OR MIT		A Rust port of Google's SwissTable hash map
+hashbrown	0.17.2		https://github.com/rust-lang/hashbrown	Apache-2.0 OR MIT		A Rust port of Google's SwissTable hash map
+hassle-rs	0.11.0	Traverse-Research <support@traverseresearch.nl>	https://github.com/Traverse-Research/hassle-rs	MIT		HLSL compiler library, this crate provides an FFI layer and idiomatic rust wrappers for the new DXC HLSL compiler and validator.
+hermit-abi	0.5.3		https://github.com/hermit-os/hermit-rs	Apache-2.0 OR MIT		Hermit system calls definitions.
+hex	0.4.3	KokaKiwi <kokakiwi@kokakiwi.net>	https://github.com/KokaKiwi/rust-hex	Apache-2.0 OR MIT		Encoding and decoding data into/from hexadecimal representation.
+hexf-parse	0.2.1	Kang Seonghoon <public+rust@mearie.org>	https://github.com/lifthrasiir/hexf	CC0-1.0		Parses hexadecimal floats (see also hexf)
+iana-time-zone	0.1.65	Andrew Straw <strawman@astraw.com>|René Kijewski <rene.kijewski@fu-berlin.de>|Ryan Lopopolo <rjl@hyperbo.la>	https://github.com/strawlab/iana-time-zone	Apache-2.0 OR MIT		get the IANA time zone for the current system
+iana-time-zone-haiku	0.1.2	René Kijewski <crates.io@k6i.de>	https://github.com/strawlab/iana-time-zone	Apache-2.0 OR MIT		iana-time-zone support crate for Haiku OS
+icu_collections	2.4.0	The ICU4X Project Developers	https://github.com/unicode-org/icu4x	Unicode-3.0		Collection of API for use in ICU libraries.
+icu_locale_core	2.4.0	The ICU4X Project Developers	https://github.com/unicode-org/icu4x	Unicode-3.0		API for managing Unicode Language and Locale Identifiers
+icu_normalizer	2.4.0	The ICU4X Project Developers	https://github.com/unicode-org/icu4x	Unicode-3.0		API for normalizing text into Unicode Normalization Forms
+icu_normalizer_data	2.4.0	The ICU4X Project Developers	https://github.com/unicode-org/icu4x	Unicode-3.0		Data for the icu_normalizer crate
+icu_properties	2.4.0	The ICU4X Project Developers	https://github.com/unicode-org/icu4x	Unicode-3.0		Definitions for Unicode properties
+icu_properties_data	2.4.0	The ICU4X Project Developers	https://github.com/unicode-org/icu4x	Unicode-3.0		Data for the icu_properties crate
+icu_provider	2.4.0	The ICU4X Project Developers	https://github.com/unicode-org/icu4x	Unicode-3.0		Trait and struct definitions for the ICU data provider
+idna	1.1.0	The rust-url developers	https://github.com/servo/rust-url/	Apache-2.0 OR MIT		IDNA (Internationalizing Domain Names in Applications) and Punycode.
+idna_adapter	1.2.2	The rust-url developers	https://github.com/hsivonen/idna_adapter	Apache-2.0 OR MIT		Back end adapter for idna
+image	0.25.10	The image-rs Developers	https://github.com/image-rs/image	Apache-2.0 OR MIT		Imaging library. Provides basic image processing and encoders/decoders for common image formats.
+immutable-chunkmap	2.1.8	Eric Stokes <letaris@gmail.com>	https://github.com/estokes/immutable-chunkmap	Apache-2.0 OR MIT		A fast immutable map and set with batch insert and update methods, COW operations, and big O efficient implementations of set and merge operations
+indexmap	2.14.2		https://github.com/indexmap-rs/indexmap	Apache-2.0 OR MIT		A hash table with consistent order and fast iteration.
+itertools	0.13.0	bluss	https://github.com/rust-itertools/itertools	Apache-2.0 OR MIT		Extra iterator adaptors, iterator methods, free functions, and macros.
+jni	0.21.1	Josh Chase <josh@prevoty.com>	https://github.com/jni-rs/jni-rs	Apache-2.0 OR MIT		Rust bindings to the JNI
+jni	0.22.4	jni team	https://github.com/jni-rs/jni-rs	Apache-2.0 OR MIT		Rust bindings to the JNI
+jni-macros	0.22.4		https://github.com/jni-rs/jni-rs	Apache-2.0 OR MIT		Procedural macros for the jni crate
+jni-sys	0.3.1	Steven Fackler <sfackler@gmail.com>	https://github.com/jni-rs/jni-sys	Apache-2.0 OR MIT		Rust definitions corresponding to jni.h
+jni-sys	0.4.1	Steven Fackler <sfackler@gmail.com>|Robert Bragg <robert@sixbynine.org>	https://github.com/jni-rs/jni-sys	Apache-2.0 OR MIT		Rust definitions corresponding to jni.h
+jni-sys-macros	0.4.1	Robert Bragg <robert@sixbynine.org>	https://github.com/jni-rs/jni-sys	Apache-2.0 OR MIT		Macros for jni-sys crate
+jobserver	0.1.35	Alex Crichton <alex@alexcrichton.com>	https://github.com/rust-lang/jobserver-rs	Apache-2.0 OR MIT		An implementation of the GNU Make jobserver for Rust.
+js-sys	0.3.107	The wasm-bindgen Developers	https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys	Apache-2.0 OR MIT		Bindings for all JS global objects and functions in all JS environments like Node.js and browsers, built on `#[wasm_bindgen]` using the `wasm-bindgen` crate.
+keyboard-types	0.7.0	Pyfisch <pyfisch@posteo.org>	https://github.com/pyfisch/keyboard-types	Apache-2.0 OR MIT		Contains types to define keyboard related events.
+khronos-egl	6.0.0	Timothée Haudebourg <author@haudebourg.net>|Sean Kerr <sean@metatomic.io>	https://github.com/timothee-haudebourg/khronos-egl	Apache-2.0 OR MIT		Rust bindings for EGL
+khronos_api	3.1.0	Brendan Zabarauskas <bjzaba@yahoo.com.au>|Corey Richardson|Arseny Kapoulkine|Pierre Krieger <pierre.krieger1708@gmail.com>	https://github.com/brendanzab/gl-rs/	Apache-2.0		The Khronos XML API Registry, exposed as byte string constants.
+libc	0.2.191		https://github.com/rust-lang/libc	Apache-2.0 OR MIT		Raw FFI bindings to platform libraries like libc.
+libloading	0.8.9	Simonas Kazlauskas <libloading@kazlauskas.me>	https://github.com/nagisa/rust_libloading/	ISC		Bindings around the platform's dynamic library loading primitives with greatly improved memory safety.
+libredox	0.1.25	4lDO2 <4lDO2@protonmail.com>	https://gitlab.redox-os.org/redox-os/libredox.git	MIT		Redox stable ABI
+linux-raw-sys	0.4.15	Dan Gohman <dev@sunfishcode.online>	https://github.com/sunfishcode/linux-raw-sys	Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT		Generated bindings for Linux's userspace API
+linux-raw-sys	0.12.1	Dan Gohman <dev@sunfishcode.online>	https://github.com/sunfishcode/linux-raw-sys	Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT		Generated bindings for Linux's userspace API
+litemap	0.8.3	The ICU4X Project Developers	https://github.com/unicode-org/icu4x	Unicode-3.0		A key-value Map implementation based on a flat, sorted Vec.
+litrs	1.1.0	Lukas Kalbertodt <lukas.kalbertodt@gmail.com>	https://github.com/LukasKalbertodt/litrs	Apache-2.0 OR MIT		Parse and inspect Rust literals (i.e. tokens in the Rust programming language representing fixed values). Particularly useful for proc macros, but can also be used outside of a proc-macro context.
+lock_api	0.4.14	Amanieu d'Antras <amanieu@gmail.com>	https://github.com/Amanieu/parking_lot	Apache-2.0 OR MIT		Wrappers to create fully-featured Mutex and RwLock types. Compatible with no_std.
+log	0.4.35	The Rust Project Developers	https://github.com/rust-lang/log	Apache-2.0 OR MIT		A lightweight logging facade for Rust
+mach2	0.4.3		https://github.com/JohnTitor/mach2	Apache-2.0 OR BSD-2-Clause OR MIT		A Rust interface to the user-space API of the Mach 3.0 kernel that underlies OSX.
+malloc_buf	0.0.6	Steven Sheldon	https://github.com/SSheldon/malloc_buf	MIT		Structs for handling malloc'd memory passed to Rust.
+memchr	2.8.3	Andrew Gallant <jamslam@gmail.com>|bluss	https://github.com/BurntSushi/memchr	MIT OR Unlicense		Provides extremely fast (uses SIMD on x86_64, aarch64 and wasm32) routines for 1, 2 or 3 byte search and single substring search.
+memmap2	0.9.12	Dan Burkert <dan@danburkert.com>|Yevhenii Reizner <razrfalcon@gmail.com>|The Contributors	https://github.com/RazrFalcon/memmap2-rs	Apache-2.0 OR MIT		Cross-platform Rust API for memory-mapped file IO
+memoffset	0.9.1	Gilad Naaman <gilad.naaman@gmail.com>	https://github.com/Gilnaa/memoffset	MIT		offset_of functionality for Rust structs.
+metal	0.29.0	gfx-rs developers	https://github.com/gfx-rs/metal-rs	Apache-2.0 OR MIT		Rust bindings for Metal
+minimal-lexical	0.2.1	Alex Huszagh <ahuszagh@gmail.com>	https://github.com/Alexhuszagh/minimal-lexical	Apache-2.0 OR MIT		Fast float parsing conversion routines.
+miniz_oxide	0.8.9	Frommi <daniil.liferenko@gmail.com>|oyvindln <oyvindln@users.noreply.github.com>|Rich Geldreich richgel99@gmail.com	https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide	Apache-2.0 OR MIT OR Zlib		DEFLATE compression and decompression library rewritten in Rust based on miniz
+miniz_oxide	0.9.1	Frommi <daniil.liferenko@gmail.com>|oyvindln <oyvindln@users.noreply.github.com>|Rich Geldreich richgel99@gmail.com	https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide	Apache-2.0 OR MIT OR Zlib		DEFLATE compression and decompression library rewritten in Rust based on miniz
+moxcms	0.8.1	Radzivon Bartoshyk	https://github.com/awxkee/moxcms.git	Apache-2.0 OR BSD-3-Clause		Simple Color Management in Rust
+naga	22.1.0	gfx-rs developers	https://github.com/gfx-rs/wgpu/tree/trunk/naga	Apache-2.0 OR MIT		Shader translation infrastructure
+ndk	0.8.0	The Rust Mobile contributors	https://github.com/rust-mobile/ndk	Apache-2.0 OR MIT		Safe Rust bindings to the Android NDK
+ndk	0.9.0	The Rust Mobile contributors	https://github.com/rust-mobile/ndk	Apache-2.0 OR MIT		Safe Rust bindings to the Android NDK
+ndk-context	0.1.1	The Rust Windowing contributors	https://github.com/rust-windowing/android-ndk-rs	Apache-2.0 OR MIT		Handles for accessing Android APIs
+ndk-sys	0.5.0+25.2.9519653	The Rust Windowing contributors	https://github.com/rust-mobile/ndk	Apache-2.0 OR MIT		FFI bindings for the Android NDK
+ndk-sys	0.6.0+11769913	The Rust Windowing contributors	https://github.com/rust-mobile/ndk	Apache-2.0 OR MIT		FFI bindings for the Android NDK
+nix	0.29.0	The nix-rust Project Developers	https://github.com/nix-rust/nix	MIT		Rust friendly bindings to *nix APIs
+nohash-hasher	0.2.0	Parity Technologies <admin@parity.io>	https://github.com/paritytech/nohash-hasher	Apache-2.0 OR MIT		An implementation of `std::hash::Hasher` which does not hash at all.
+nom	7.1.3	contact@geoffroycouprie.com	https://github.com/Geal/nom	MIT		A byte-oriented, zero-copy, parser combinators library
+num-derive	0.4.2	The Rust Project Developers	https://github.com/rust-num/num-derive	Apache-2.0 OR MIT		Numeric syntax extensions
+num-traits	0.2.19	The Rust Project Developers	https://github.com/rust-num/num-traits	Apache-2.0 OR MIT		Numeric traits for generic mathematics
+num_enum	0.7.6	Daniel Wagner-Hall <dawagner@gmail.com>|Daniel Henry-Mantilla <daniel.henry.mantilla@gmail.com>|Vincent Esche <regexident@gmail.com>	https://github.com/illicitonion/num_enum	Apache-2.0 OR BSD-3-Clause OR MIT		Procedural macros to make inter-operation between primitives and enums easier.
+num_enum_derive	0.7.6	Daniel Wagner-Hall <dawagner@gmail.com>|Daniel Henry-Mantilla <daniel.henry.mantilla@gmail.com>|Vincent Esche <regexident@gmail.com>	https://github.com/illicitonion/num_enum	Apache-2.0 OR BSD-3-Clause OR MIT		Internal implementation details for ::num_enum (Procedural macros to make inter-operation between primitives and enums easier)
+objc	0.2.7	Steven Sheldon	http://github.com/SSheldon/rust-objc	MIT		Objective-C Runtime bindings and wrapper for Rust.
+objc-sys	0.3.5	Mads Marquart <mads@marquart.dk>	https://github.com/madsmtm/objc2	MIT		Raw bindings to the Objective-C runtime and ABI
+objc2	0.5.3	Steven Sheldon|Mads Marquart <mads@marquart.dk>	https://github.com/madsmtm/objc2	MIT		Objective-C interface and runtime bindings
+objc2	0.6.5	Mads Marquart <mads@marquart.dk>	https://github.com/madsmtm/objc2	MIT		Objective-C interface and runtime bindings
+objc2-app-kit	0.2.2		https://github.com/madsmtm/objc2	MIT		Bindings to the AppKit framework
+objc2-app-kit	0.3.2		https://github.com/madsmtm/objc2	Apache-2.0 OR MIT OR Zlib		Bindings to the AppKit framework
+objc2-cloud-kit	0.2.2		https://github.com/madsmtm/objc2	MIT		Bindings to the CloudKit framework
+objc2-contacts	0.2.2		https://github.com/madsmtm/objc2	MIT		Bindings to the Contacts framework
+objc2-core-data	0.2.2		https://github.com/madsmtm/objc2	MIT		Bindings to the CoreData framework
+objc2-core-foundation	0.3.2		https://github.com/madsmtm/objc2	Apache-2.0 OR MIT OR Zlib		Bindings to the CoreFoundation framework
+objc2-core-graphics	0.3.2		https://github.com/madsmtm/objc2	Apache-2.0 OR MIT OR Zlib		Bindings to the CoreGraphics framework
+objc2-core-image	0.2.2		https://github.com/madsmtm/objc2	MIT		Bindings to the CoreImage framework
+objc2-core-location	0.2.2		https://github.com/madsmtm/objc2	MIT		Bindings to the CoreLocation framework
+objc2-encode	4.1.0	Mads Marquart <mads@marquart.dk>	https://github.com/madsmtm/objc2	MIT		Objective-C type-encoding representation and parsing
+objc2-foundation	0.2.2		https://github.com/madsmtm/objc2	MIT		Bindings to the Foundation framework
+objc2-foundation	0.3.2		https://github.com/madsmtm/objc2	MIT		Bindings to the Foundation framework
+objc2-io-surface	0.3.2		https://github.com/madsmtm/objc2	Apache-2.0 OR MIT OR Zlib		Bindings to the IOSurface framework
+objc2-link-presentation	0.2.2		https://github.com/madsmtm/objc2	MIT		Bindings to the LinkPresentation framework
+objc2-metal	0.2.2		https://github.com/madsmtm/objc2	MIT		Bindings to the Metal framework
+objc2-quartz-core	0.2.2		https://github.com/madsmtm/objc2	MIT		Bindings to the QuartzCore/CoreAnimation framework
+objc2-symbols	0.2.2		https://github.com/madsmtm/objc2	MIT		Bindings to the Symbols framework
+objc2-ui-kit	0.2.2		https://github.com/madsmtm/objc2	MIT		Bindings to the UIKit framework
+objc2-uniform-type-identifiers	0.2.2		https://github.com/madsmtm/objc2	MIT		Bindings to the UniformTypeIdentifiers framework
+objc2-user-notifications	0.2.2		https://github.com/madsmtm/objc2	MIT		Bindings to the UserNotifications framework
+oboe	0.6.1	K. <kayo@illumium.org>	https://github.com/katyo/oboe-rs	Apache-2.0		Safe interface for oboe an android library for low latency audio IO
+oboe-sys	0.6.1	K. <kayo@illumium.org>	https://github.com/katyo/oboe-rs	Apache-2.0		Unsafe bindings for oboe an android library for low latency audio IO
+once_cell	1.21.4	Aleksey Kladov <aleksey.kladov@gmail.com>	https://github.com/matklad/once_cell	Apache-2.0 OR MIT		Single assignment cells and lazy values.
+option-ext	0.2.0	Simon Ochsenreither <simon@ochsenreither.de>	https://github.com/soc/option-ext.git	MPL-2.0		Extends `Option` with additional operations
+opusic-sys	0.7.9	Douman <douman@gmx.se>	https://github.com/DoumanAsh/opusic-sys	BSD-3-Clause		Bindings to libopus
+orbclient	0.3.55	Jeremy Soller <jackpot51@gmail.com>	https://gitlab.redox-os.org/redox-os/orbclient	MIT		The Orbital Client Library
+ordered-stream	0.2.0	Daniel De Graaf <code@danieldg.net>|Zeeshan Ali Khan <zeeshanak@gnome.org>	https://github.com/danieldg/ordered-stream	Apache-2.0 OR MIT		Streams that are ordered relative to external events
+owned_ttf_parser	0.25.1	Alex Butler <alexheretic@gmail.com>	https://github.com/alexheretic/owned-ttf-parser	Apache-2.0		ttf-parser plus support for owned data
+parking	2.2.1	Stjepan Glavina <stjepang@gmail.com>|The Rust Project Developers	https://github.com/smol-rs/parking	Apache-2.0 OR MIT		Thread parking and unparking
+parking_lot	0.12.5	Amanieu d'Antras <amanieu@gmail.com>	https://github.com/Amanieu/parking_lot	Apache-2.0 OR MIT		More compact and efficient implementations of the standard synchronization primitives.
+parking_lot_core	0.9.12	Amanieu d'Antras <amanieu@gmail.com>	https://github.com/Amanieu/parking_lot	Apache-2.0 OR MIT		An advanced API for creating custom synchronization primitives.
+paste	1.0.15	David Tolnay <dtolnay@gmail.com>	https://github.com/dtolnay/paste	Apache-2.0 OR MIT		Macros for all your token pasting needs
+percent-encoding	2.3.2	The rust-url developers	https://github.com/servo/rust-url/	Apache-2.0 OR MIT		Percent encoding and decoding
+pin-project	1.2.0		https://github.com/taiki-e/pin-project	Apache-2.0 OR MIT		A crate for safe and ergonomic pin-projection.
+pin-project-internal	1.2.0		https://github.com/taiki-e/pin-project	Apache-2.0 OR MIT		Implementation detail of the `pin-project` crate.
+pin-project-lite	0.2.19		https://github.com/taiki-e/pin-project-lite	Apache-2.0 OR MIT		A lightweight version of pin-project written with declarative macros.
+piper	0.2.5	Stjepan Glavina <stjepang@gmail.com>|John Nunley <dev@notgull.net>	https://github.com/smol-rs/piper	Apache-2.0 OR MIT		An asynchronous single-consumer single-producer pipe for bytes.
+pkg-config	0.3.34	Alex Crichton <alex@alexcrichton.com>	https://github.com/rust-lang/pkg-config-rs	Apache-2.0 OR MIT		A library to run the pkg-config system tool at build time in order to be used in Cargo build scripts.
+plain	0.2.3	jzr	https://github.com/randomites/plain	Apache-2.0 OR MIT		A small Rust library that allows users to reinterpret data of certain types safely.
+png	0.18.1	The image-rs Developers	https://github.com/image-rs/image-png	Apache-2.0 OR MIT		PNG decoding and encoding library in pure Rust
+polling	3.12.0	Stjepan Glavina <stjepang@gmail.com>|John Nunley <dev@notgull.net>	https://github.com/smol-rs/polling	Apache-2.0 OR MIT		Portable interface to epoll, kqueue, event ports, and IOCP
+potential_utf	0.1.6	The ICU4X Project Developers	https://github.com/unicode-org/icu4x	Unicode-3.0		Unvalidated string and character types
+ppv-lite86	0.2.21	The CryptoCorrosion Contributors	https://github.com/cryptocorrosion/cryptocorrosion	Apache-2.0 OR MIT		Cross-platform cryptography-oriented low-level SIMD library.
+presser	0.3.1	Embark <opensource@embark-studios.com>|Gray Olson <gray@grayolson.com	https://github.com/EmbarkStudios/presser	Apache-2.0 OR MIT		A crate to help you copy things into raw buffers without invoking spooky action at a distance (undefined behavior).
+proc-macro-crate	3.5.0	Bastian Köcher <git@kchr.de>	https://github.com/bkchr/proc-macro-crate	Apache-2.0 OR MIT		Replacement for crate (macro_rules keyword) in proc-macros
+proc-macro2	1.0.107	David Tolnay <dtolnay@gmail.com>|Alex Crichton <alex@alexcrichton.com>	https://github.com/dtolnay/proc-macro2	Apache-2.0 OR MIT		A substitute implementation of the compiler's `proc_macro` API to decouple token-based libraries from the procedural macro use case.
+profiling	1.0.18	Philip Degarmo <aclysma@gmail.com>	https://github.com/aclysma/profiling	Apache-2.0 OR MIT		This crate provides a very thin abstraction over other profiler crates.
+pxfm	0.1.30	Radzivon Bartoshyk	https://github.com/awxkee/pxfm	Apache-2.0 OR BSD-3-Clause		Fast and accurate math
+quick-xml	0.30.0		https://github.com/tafia/quick-xml	MIT		High performance xml reader and writer
+quick-xml	0.41.0		https://github.com/tafia/quick-xml	MIT		High performance xml reader and writer
+quote	1.0.47	David Tolnay <dtolnay@gmail.com>	https://github.com/dtolnay/quote	Apache-2.0 OR MIT		Quasi-quoting macro quote!(...)
+r-efi	6.0.0		https://github.com/r-efi/r-efi	Apache-2.0 OR LGPL-2.1-or-later OR MIT		UEFI Reference Specification Protocol Constants and Definitions
+rand	0.8.8	The Rand Project Developers|The Rust Project Developers	https://github.com/rust-random/rand	Apache-2.0 OR MIT		Random number generators and other randomness functionality.
+rand_chacha	0.3.1	The Rand Project Developers|The Rust Project Developers|The CryptoCorrosion Contributors	https://github.com/rust-random/rand	Apache-2.0 OR MIT		ChaCha random number generator
+rand_core	0.6.4	The Rand Project Developers|The Rust Project Developers	https://github.com/rust-random/rand	Apache-2.0 OR MIT		Core random number generator traits and tools for implementation.
+raw-window-handle	0.6.2	Osspial <osspial@gmail.com>	https://github.com/rust-windowing/raw-window-handle	Apache-2.0 OR MIT OR Zlib		Interoperability library for Rust Windowing applications.
+redox_syscall	0.4.1	Jeremy Soller <jackpot51@gmail.com>	https://gitlab.redox-os.org/redox-os/syscall	MIT		A Rust library to access raw Redox system calls
+redox_syscall	0.5.18	Jeremy Soller <jackpot51@gmail.com>	https://gitlab.redox-os.org/redox-os/syscall	MIT		A Rust library to access raw Redox system calls
+redox_syscall	0.9.5	Jeremy Soller <jackpot51@gmail.com>	https://gitlab.redox-os.org/redox-os/kernel	MIT		A Rust library to access raw Redox system calls
+redox_users	0.4.6	Jose Narvaez <goyox86@gmail.com>|Wesley Hershberger <mggmugginsmc@gmail.com>	https://gitlab.redox-os.org/redox-os/users	MIT		A Rust library to access Redox users and groups functionality
+regex	1.13.2	The Rust Project Developers|Andrew Gallant <jamslam@gmail.com>	https://github.com/rust-lang/regex	Apache-2.0 OR MIT		An implementation of regular expressions for Rust. This implementation uses finite automata and guarantees linear time matching on all inputs.
+regex-automata	0.4.19	The Rust Project Developers|Andrew Gallant <jamslam@gmail.com>	https://github.com/rust-lang/regex	Apache-2.0 OR MIT		Automata construction and matching using regular expressions.
+regex-syntax	0.8.12	The Rust Project Developers|Andrew Gallant <jamslam@gmail.com>	https://github.com/rust-lang/regex	Apache-2.0 OR MIT		A regular expression parser.
+renderdoc-sys	1.1.0	Eyal Kalderon <ebkalderon@gmail.com>	https://github.com/ebkalderon/renderdoc-rs	Apache-2.0 OR MIT		Low-level bindings to the RenderDoc API
+rustc-hash	1.1.0	The Rust Project Developers	https://github.com/rust-lang-nursery/rustc-hash	Apache-2.0 OR MIT		speed, non-cryptographic hash used in rustc
+rustc-hash	2.1.4	The Rust Project Developers	https://github.com/rust-lang/rustc-hash	Apache-2.0 OR MIT		A speedy, non-cryptographic hashing algorithm used by rustc
+rustc_version	0.4.1		https://github.com/djc/rustc-version-rs	Apache-2.0 OR MIT		A library for querying the version of a installed rustc compiler
+rustix	0.38.44	Dan Gohman <dev@sunfishcode.online>|Jakub Konka <kubkon@jakubkonka.com>	https://github.com/bytecodealliance/rustix	Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT		Safe Rust bindings to POSIX/Unix/Linux/Winsock-like syscalls
+rustix	1.1.6	Dan Gohman <dev@sunfishcode.online>|Jakub Konka <kubkon@jakubkonka.com>	https://github.com/bytecodealliance/rustix	Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT		Safe Rust bindings to POSIX/Unix/Linux/Winsock-like syscalls
+rustversion	1.0.23	David Tolnay <dtolnay@gmail.com>	https://github.com/dtolnay/rustversion	Apache-2.0 OR MIT		Conditional compilation according to rustc compiler version
+same-file	1.0.6	Andrew Gallant <jamslam@gmail.com>	https://github.com/BurntSushi/same-file	MIT OR Unlicense		A simple crate for determining whether two file paths point to the same file.
+scoped-tls	1.0.1	Alex Crichton <alex@alexcrichton.com>	https://github.com/alexcrichton/scoped-tls	Apache-2.0 OR MIT		Library implementation of the standard library's old `scoped_thread_local!` macro for providing scoped access to thread local storage (TLS) so any type can be stored into TLS.
+scopeguard	1.2.0	bluss	https://github.com/bluss/scopeguard	Apache-2.0 OR MIT		A RAII scope guard that will run a given closure when it goes out of scope, even if the code between panics (assuming unwinding panic).  Defines the macros `defer!`, `defer_on_unwind!`, `defer_on_success!` as shorthands for guards with one of the implemented strategies.
+sctk-adwaita	0.10.1	Poly <marynczak.bartlomiej@gmail.com>	https://github.com/PolyMeilex/sctk-adwaita	MIT		Adwaita-like SCTK Frame
+semver	1.0.28	David Tolnay <dtolnay@gmail.com>	https://github.com/dtolnay/semver	Apache-2.0 OR MIT		Parser and evaluator for Cargo's flavor of Semantic Versioning
+serde	1.0.229	Erick Tryzelaar <erick.tryzelaar@gmail.com>|David Tolnay <dtolnay@gmail.com>	https://github.com/serde-rs/serde	Apache-2.0 OR MIT		A generic serialization/deserialization framework
+serde_core	1.0.229	Erick Tryzelaar <erick.tryzelaar@gmail.com>|David Tolnay <dtolnay@gmail.com>	https://github.com/serde-rs/serde	Apache-2.0 OR MIT		Serde traits only, with no support for derive -- use the `serde` crate instead
+serde_derive	1.0.229	Erick Tryzelaar <erick.tryzelaar@gmail.com>|David Tolnay <dtolnay@gmail.com>	https://github.com/serde-rs/serde	Apache-2.0 OR MIT		Macros 1.1 implementation of #[derive(Serialize, Deserialize)]
+serde_repr	0.1.21	David Tolnay <dtolnay@gmail.com>	https://github.com/dtolnay/serde-repr	Apache-2.0 OR MIT		Derive Serialize and Deserialize that delegates to the underlying repr of a C-like enum.
+sha1	0.10.7	RustCrypto Developers	https://github.com/RustCrypto/hashes	Apache-2.0 OR MIT		SHA-1 hash function
+shlex	1.3.0	comex <comexk@gmail.com>|Fenhl <fenhl@fenhl.net>|Adrian Taylor <adetaylor@chromium.org>|Alex Touchet <alextouchet@outlook.com>|Daniel Parks <dp+git@oxidized.org>|Garrett Berg <googberg@gmail.com>	https://github.com/comex/rust-shlex	Apache-2.0 OR MIT		Split a string into shell words, like Python's shlex.
+shlex	2.0.1	comex <comexk@gmail.com>|Fenhl <fenhl@fenhl.net>|Adrian Taylor <adetaylor@chromium.org>|Alex Touchet <alextouchet@outlook.com>|Daniel Parks <dp+git@oxidized.org>|Garrett Berg <googberg@gmail.com>	https://github.com/comex/rust-shlex	Apache-2.0 OR MIT		Split a string into shell words, like Python's shlex.
+signal-hook-registry	1.4.9	Michal 'vorner' Vaner <vorner@vorner.cz>|Masaki Hara <ackie.h.gmai@gmail.com>	https://github.com/vorner/signal-hook	Apache-2.0 OR MIT		Backend crate for signal-hook
+simd-adler32	0.3.10	Marvin Countryman <me@maar.vin>	https://github.com/mcountryman/simd-adler32	MIT		A SIMD-accelerated Adler-32 hash algorithm implementation.
+simd_cesu8	1.2.0	Sean C. Roach <me@seancroach.dev>	https://github.com/seancroach/simd_cesu8	Apache-2.0 OR MIT		An extremely fast, SIMD accelerated, encoding and decoding library for CESU-8 and Modified UTF-8.
+simdutf8	0.1.5	Hans Kratz <hans@appfour.com>	https://github.com/rusticstuff/simdutf8	Apache-2.0 OR MIT		SIMD-accelerated UTF-8 validation.
+slab	0.4.12	Carl Lerche <me@carllerche.com>	https://github.com/tokio-rs/slab	MIT		Pre-allocated storage for a uniform data type
+slotmap	1.1.1	Orson Peters <orsonpeters@gmail.com>	https://github.com/orlp/slotmap	Zlib		Slotmap data structure
+smallvec	1.16.6	The Servo Project Developers	https://github.com/smallvec/smallvec	Apache-2.0 OR MIT		'Small vector' optimization: store up to a small number of items on the stack
+smithay-client-toolkit	0.19.2	Elinor Berger <elinor@safaradeg.net>|i509VCB <mail@i509.me>|Ashley Wulber <ashley@system76.com>	https://github.com/smithay/client-toolkit	MIT		Toolkit for making client wayland applications.
+smithay-client-toolkit	0.20.0	Elinor Berger <elinor@safaradeg.net>|i509VCB <mail@i509.me>|Ashley Wulber <ashley@system76.com>	https://github.com/smithay/client-toolkit	MIT		Toolkit for making client wayland applications.
+smithay-clipboard	0.7.3	Kirill Chibisov <contact@kchibisov.com>|Elinor Berger <elinor@safaradeg.net>	https://github.com/smithay/smithay-clipboard	MIT		Provides access to the wayland clipboard for client applications.
+smol_str	0.2.2	Aleksey Kladov <aleksey.kladov@gmail.com>	https://github.com/rust-analyzer/smol_str	Apache-2.0 OR MIT		small-string optimized string type with O(1) clone
+spirv	0.3.0+sdk-1.3.268.0	Lei Zhang <antiagainst@gmail.com>	https://github.com/gfx-rs/rspirv	Apache-2.0		Rust definition of SPIR-V structs and enums
+stable_deref_trait	1.2.1	Robert Grosse <n210241048576@gmail.com>	https://github.com/storyyeller/stable_deref_trait	Apache-2.0 OR MIT		An unsafe marker trait for types like Box and Rc that dereference to a stable address even when moved, and hence can be used with libraries such as owning_ref and rental.
+static_assertions	1.1.0	Nikolai Vazquez	https://github.com/nvzqz/static-assertions-rs	Apache-2.0 OR MIT		Compile-time assertions to ensure that invariants are met.
+strict-num	0.1.1	Yevhenii Reizner <razrfalcon@gmail.com>	https://github.com/RazrFalcon/strict-num	MIT		A collection of bounded numeric types
+syn	1.0.109	David Tolnay <dtolnay@gmail.com>	https://github.com/dtolnay/syn	Apache-2.0 OR MIT		Parser for Rust source code
+syn	2.0.119	David Tolnay <dtolnay@gmail.com>	https://github.com/dtolnay/syn	Apache-2.0 OR MIT		Parser for Rust source code
+syn	3.0.10	David Tolnay <dtolnay@gmail.com>	https://github.com/dtolnay/syn	Apache-2.0 OR MIT		Parser for Rust source code
+synstructure	0.14.0	Nika Layzell <nika@thelayzells.com>	https://github.com/mystor/synstructure	MIT		Helper methods and macros for custom derives
+tempfile	3.27.0	Steven Allen <steven@stebalien.com>|The Rust Project Developers|Ashley Mannix <ashleymannix@live.com.au>|Jason White <me@jasonwhite.io>	https://github.com/Stebalien/tempfile	Apache-2.0 OR MIT		A library for managing temporary files and directories.
+termcolor	1.4.1	Andrew Gallant <jamslam@gmail.com>	https://github.com/BurntSushi/termcolor	MIT OR Unlicense		A simple cross platform library for writing colored text to a terminal.
+thiserror	1.0.69	David Tolnay <dtolnay@gmail.com>	https://github.com/dtolnay/thiserror	Apache-2.0 OR MIT		derive(Error)
+thiserror	2.0.21	David Tolnay <dtolnay@gmail.com>	https://github.com/dtolnay/thiserror	Apache-2.0 OR MIT		derive(Error)
+thiserror-impl	1.0.69	David Tolnay <dtolnay@gmail.com>	https://github.com/dtolnay/thiserror	Apache-2.0 OR MIT		Implementation detail of the `thiserror` crate
+thiserror-impl	2.0.21	David Tolnay <dtolnay@gmail.com>	https://github.com/dtolnay/thiserror	Apache-2.0 OR MIT		Implementation detail of the `thiserror` crate
+tiny-skia	0.11.4	Yevhenii Reizner <razrfalcon@gmail.com>	https://github.com/RazrFalcon/tiny-skia	BSD-3-Clause		A tiny Skia subset ported to Rust.
+tiny-skia-path	0.11.4	Yevhenii Reizner <razrfalcon@gmail.com>	https://github.com/RazrFalcon/tiny-skia/tree/master/path	BSD-3-Clause		A tiny-skia Bezier path implementation
+tinystr	0.8.5	The ICU4X Project Developers	https://github.com/unicode-org/icu4x	Unicode-3.0		A small ASCII-only bounded length string representation.
+tokio	1.54.1	Tokio Contributors <team@tokio.rs>	https://github.com/tokio-rs/tokio	MIT		An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.
+toml_datetime	1.1.3+spec-1.1.0		https://github.com/toml-rs/toml	Apache-2.0 OR MIT		A TOML-compatible datetime type
+toml_edit	0.25.21+spec-1.1.0		https://github.com/toml-rs/toml	Apache-2.0 OR MIT		Yet another format-preserving TOML parser.
+toml_parser	1.1.7+spec-1.1.0		https://github.com/toml-rs/toml	Apache-2.0 OR MIT		Yet another format-preserving TOML parser.
+tracing	0.1.44	Eliza Weisman <eliza@buoyant.io>|Tokio Contributors <team@tokio.rs>	https://github.com/tokio-rs/tracing	MIT		Application-level tracing for Rust.
+tracing-attributes	0.1.31	Tokio Contributors <team@tokio.rs>|Eliza Weisman <eliza@buoyant.io>|David Barsky <dbarsky@amazon.com>	https://github.com/tokio-rs/tracing	MIT		Procedural macro attributes for automatically instrumenting functions.
+tracing-core	0.1.36	Tokio Contributors <team@tokio.rs>	https://github.com/tokio-rs/tracing	MIT		Core primitives for application-level tracing.
+ttf-parser	0.25.1	Caleb Maclennan <caleb@alerque.com>|Laurenz Stampfl <laurenz.stampfl@gmail.com>|Yevhenii Reizner <razrfalcon@gmail.com>|خالد حسني (Khaled Hosny) <khaled@aliftype.com>	https://github.com/harfbuzz/ttf-parser	Apache-2.0 OR MIT		A high-level, safe, zero-allocation font parser for TrueType, OpenType, and AAT.
+type-map	0.5.1	Jacob Brown <kardeiz@gmail.com>	https://github.com/kardeiz/type-map	Apache-2.0 OR MIT		Provides a typemap container with FxHashMap
+typenum	1.20.1		https://github.com/paholg/typenum	Apache-2.0 OR MIT		Typenum is a Rust library for type-level numbers evaluated at     compile time. It currently supports bits, unsigned integers, and signed     integers. It also provides a type-level array of type-level numbers, but its     implementation is incomplete.
+uds_windows	1.2.1	Azure IoT Edge Devs|Harald Hoyer <harald@redhat.com>	https://github.com/haraldh/rust_uds_windows	MIT		Unix Domain Sockets for Windows!
+unicode-ident	1.0.27	David Tolnay <dtolnay@gmail.com>	https://github.com/dtolnay/unicode-ident	(Apache-2.0 OR MIT) AND Unicode-3.0		Determine whether characters have the XID_Start or XID_Continue properties according to Unicode Standard Annex #31
+unicode-segmentation	1.13.3	kwantam <kwantam@gmail.com>|Manish Goregaokar <manishsmail@gmail.com>	https://github.com/unicode-rs/unicode-segmentation	Apache-2.0 OR MIT		This crate provides Grapheme Cluster, Word and Sentence boundaries according to Unicode Standard Annex #29 rules.
+unicode-width	0.1.14	kwantam <kwantam@gmail.com>|Manish Goregaokar <manishsmail@gmail.com>	https://github.com/unicode-rs/unicode-width	Apache-2.0 OR MIT		Determine displayed width of `char` and `str` types according to Unicode Standard Annex #11 rules.
+unicode-xid	0.2.6	erick.tryzelaar <erick.tryzelaar@gmail.com>|kwantam <kwantam@gmail.com>|Manish Goregaokar <manishsmail@gmail.com>	https://github.com/unicode-rs/unicode-xid	Apache-2.0 OR MIT		Determine whether characters have the XID_Start or XID_Continue properties according to Unicode Standard Annex #31.
+url	2.5.9	The rust-url developers	https://github.com/servo/rust-url	Apache-2.0 OR MIT		URL library for Rust, based on the WHATWG URL Standard
+utf8_iter	1.1.0	Henri Sivonen <hsivonen@hsivonen.fi>	https://github.com/hsivonen/utf8_iter	Apache-2.0 OR MIT		Iterator by char over potentially-invalid UTF-8 in &[u8]
+utf_types	1.0.0	Henri Sivonen <hsivonen@hsivonen.fi>	https://github.com/hsivonen/utf_types	Apache-2.0 OR MIT		Types for UTF-8 and UTF-16 code units and code unit sequences
+version_check	0.9.5	Sergio Benitez <sb@sergio.bz>	https://github.com/SergioBenitez/version_check	Apache-2.0 OR MIT		Tiny crate to check the version of the installed/running rustc.
+walkdir	2.5.1	Andrew Gallant <jamslam@gmail.com>	https://github.com/BurntSushi/walkdir	MIT OR Unlicense		Recursively walk a directory.
+wasi	0.11.1+wasi-snapshot-preview1	The Cranelift Project Developers	https://github.com/bytecodealliance/wasi	Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT		Experimental WASI API bindings for Rust
+wasm-bindgen	0.2.130	The wasm-bindgen Developers	https://github.com/wasm-bindgen/wasm-bindgen	Apache-2.0 OR MIT		Easy support for interacting between JS and Rust.
+wasm-bindgen-futures	0.4.80	The wasm-bindgen Developers	https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/futures	Apache-2.0 OR MIT		Bridging the gap between Rust Futures and JavaScript Promises
+wasm-bindgen-macro	0.2.130	The wasm-bindgen Developers	https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro	Apache-2.0 OR MIT		Definition of the `#[wasm_bindgen]` attribute, an internal dependency
+wasm-bindgen-macro-support	0.2.130	The wasm-bindgen Developers	https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support	Apache-2.0 OR MIT		Implementation APIs for the `#[wasm_bindgen]` attribute
+wasm-bindgen-shared	0.2.130	The wasm-bindgen Developers	https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared	Apache-2.0 OR MIT		Shared support between wasm-bindgen and wasm-bindgen cli, an internal dependency.
+wayland-backend	0.3.17	Elinor Berger <elinor@safaradeg.net>	https://github.com/smithay/wayland-rs	MIT		Low-level bindings to the Wayland protocol
+wayland-client	0.31.15	Elinor Berger <elinor@safaradeg.net>	https://github.com/smithay/wayland-rs	MIT		Bindings to the standard C implementation of the wayland protocol, client side.
+wayland-csd-frame	0.3.0	Kirill Chibisov <contact@kchibisov.com>	https://github.com/rust-windowing/wayland-csd-frame	MIT		Common trait and types for wayland CSD interop
+wayland-cursor	0.31.14	Elinor Berger <elinor@safaradeg.net>	https://github.com/smithay/wayland-rs	MIT		Bindings to libwayland-cursor.
+wayland-protocols	0.32.13	Elinor Berger <elinor@safaradeg.net>	https://github.com/smithay/wayland-rs	MIT		Generated API for the officials wayland protocol extensions
+wayland-protocols-experimental	20250721.0.1	Elinor Berger <elinor@safaradeg.net>	https://github.com/smithay/wayland-rs	MIT		Generated API for experimental wayland protocol extensions
+wayland-protocols-misc	0.3.12	Elinor Berger <elinor@safaradeg.net>	https://github.com/smithay/wayland-rs	MIT		Generated API for misc and deprecated wayland protocol extensions
+wayland-protocols-plasma	0.3.12	Elinor Berger <elinor@safaradeg.net>	https://github.com/smithay/wayland-rs	MIT		Generated API for the Plasma wayland protocol extensions
+wayland-protocols-wlr	0.3.12	Elinor Berger <elinor@safaradeg.net>	https://github.com/smithay/wayland-rs	MIT		Generated API for the WLR wayland protocol extensions
+wayland-scanner	0.31.11	Elinor Berger <elinor@safaradeg.net>	https://github.com/smithay/wayland-rs	MIT		Wayland Scanner for generating rust APIs from XML wayland protocol files.
+wayland-sys	0.31.11	Elinor Berger <elinor@safaradeg.net>	https://github.com/smithay/wayland-rs	MIT		FFI bindings to the various libwayland-*.so libraries. You should only need this crate if you are working on custom wayland protocol extensions. Look at the crate wayland-client for usable bindings.
+web-sys	0.3.107	The wasm-bindgen Developers	https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/web-sys	Apache-2.0 OR MIT		Bindings for all Web APIs, a procedurally generated crate from WebIDL
+web-time	1.1.0		https://github.com/daxpedda/web-time	Apache-2.0 OR MIT		Drop-in replacement for std::time for Wasm in browsers
+webbrowser	1.2.8	Amod Malviya @amodm	https://github.com/amodm/webbrowser-rs	Apache-2.0 OR MIT		Open URLs in web browsers available on a platform
+wgpu	22.1.0	gfx-rs developers	https://github.com/gfx-rs/wgpu	Apache-2.0 OR MIT		Rusty WebGPU API wrapper
+wgpu-core	22.1.0	gfx-rs developers	https://github.com/gfx-rs/wgpu	Apache-2.0 OR MIT		WebGPU core logic on wgpu-hal
+wgpu-hal	22.0.0	gfx-rs developers	https://github.com/gfx-rs/wgpu	Apache-2.0 OR MIT		WebGPU hardware abstraction layer
+wgpu-types	22.0.0	gfx-rs developers	https://github.com/gfx-rs/wgpu	Apache-2.0 OR MIT		WebGPU types
+widestring	1.2.1		https://github.com/VoidStarKat/widestring-rs	Apache-2.0 OR MIT		A wide string Rust library for converting to and from wide strings, such as those often used in Windows API or other FFI libaries. Both `u16` and `u32` string types are provided, including support for UTF-16 and UTF-32, malformed encoding, C-style strings, etc.
+winapi	0.3.9	Peter Atashian <retep998@gmail.com>	https://github.com/retep998/winapi-rs	Apache-2.0 OR MIT		Raw FFI bindings for all of Windows API.
+winapi-i686-pc-windows-gnu	0.4.0	Peter Atashian <retep998@gmail.com>	https://github.com/retep998/winapi-rs	Apache-2.0 OR MIT		Import libraries for the i686-pc-windows-gnu target. Please don't use this crate directly, depend on winapi instead.
+winapi-util	0.1.11	Andrew Gallant <jamslam@gmail.com>	https://github.com/BurntSushi/winapi-util	MIT OR Unlicense		A dumping ground for high level safe wrappers over windows-sys.
+winapi-x86_64-pc-windows-gnu	0.4.0	Peter Atashian <retep998@gmail.com>	https://github.com/retep998/winapi-rs	Apache-2.0 OR MIT		Import libraries for the x86_64-pc-windows-gnu target. Please don't use this crate directly, depend on winapi instead.
+windows	0.52.0	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Rust for Windows
+windows	0.54.0	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Rust for Windows
+windows	0.58.0	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Rust for Windows
+windows-core	0.52.0	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Rust for Windows
+windows-core	0.54.0	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Rust for Windows
+windows-core	0.58.0	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Rust for Windows
+windows-core	0.62.2		https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Core type support for COM and Windows
+windows-implement	0.58.0	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		The implement macro for the windows crate
+windows-implement	0.60.2		https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		The implement macro for the Windows crates
+windows-interface	0.58.0	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		The interface macro for the windows crate
+windows-interface	0.59.3		https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		The interface macro for the Windows crates
+windows-link	0.2.1		https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Linking for Windows
+windows-link	0.101.0		https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Linking for Windows
+windows-result	0.1.2	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Windows error handling
+windows-result	0.2.0	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Windows error handling
+windows-result	0.4.1		https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Windows error handling
+windows-strings	0.1.0	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Rust for Windows
+windows-strings	0.5.1		https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Windows string types
+windows-sys	0.45.0	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Rust for Windows
+windows-sys	0.48.0	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Rust for Windows
+windows-sys	0.52.0	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Rust for Windows
+windows-sys	0.59.0	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Rust for Windows
+windows-sys	0.61.2		https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Rust for Windows
+windows-sys	0.101.0		https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Rust for Windows
+windows-targets	0.42.2	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import libs for Windows
+windows-targets	0.48.5	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import libs for Windows
+windows-targets	0.52.6	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import libs for Windows
+windows_aarch64_gnullvm	0.42.2	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_aarch64_gnullvm	0.48.5	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_aarch64_gnullvm	0.52.6	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_aarch64_msvc	0.42.2	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_aarch64_msvc	0.48.5	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_aarch64_msvc	0.52.6	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_i686_gnu	0.42.2	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_i686_gnu	0.48.5	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_i686_gnu	0.52.6	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_i686_gnullvm	0.52.6	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_i686_msvc	0.42.2	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_i686_msvc	0.48.5	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_i686_msvc	0.52.6	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_x86_64_gnu	0.42.2	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_x86_64_gnu	0.48.5	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_x86_64_gnu	0.52.6	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_x86_64_gnullvm	0.42.2	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_x86_64_gnullvm	0.48.5	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_x86_64_gnullvm	0.52.6	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_x86_64_msvc	0.42.2	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_x86_64_msvc	0.48.5	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+windows_x86_64_msvc	0.52.6	Microsoft	https://github.com/microsoft/windows-rs	Apache-2.0 OR MIT		Import lib for Windows
+winit	0.30.13	The winit contributors|Pierre Krieger <pierre.krieger1708@gmail.com>	https://github.com/rust-windowing/winit	Apache-2.0		Cross-platform window creation library.
+winnow	1.0.5		https://github.com/winnow-rs/winnow	MIT		A byte-oriented, zero-copy, parser combinators library
+writeable	0.6.4	The ICU4X Project Developers	https://github.com/unicode-org/icu4x	Unicode-3.0		A more efficient alternative to fmt::Display
+x11-dl	2.21.0	daggerbot <daggerbot@gmail.com>|Erle Pereira <erle@erlepereira.com>|AltF02 <contact@altf2.dev>	https://github.com/AltF02/x11-rs.git	MIT		X11 library bindings for Rust
+x11rb	0.13.2	Uli Schlachter <psychon@znc.in>|Eduardo Sánchez Muñoz <eduardosm-dev@e64.io>|notgull <jtnunley01@gmail.com>	https://github.com/psychon/x11rb	Apache-2.0 OR MIT		Rust bindings to X11
+x11rb-protocol	0.13.2	Uli Schlachter <psychon@znc.in>|Eduardo Sánchez Muñoz <eduardosm-dev@e64.io>|notgull <jtnunley01@gmail.com>	https://github.com/psychon/x11rb	Apache-2.0 OR MIT		Rust bindings to X11
+xcursor	0.3.12	Samuele Esposito	https://github.com/esposm03/xcursor-rs	MIT		A library for loading XCursor themes
+xdg-home	1.3.0	Zeeshan Ali Khan <zeeshanak@gnome.org>	https://github.com/zeenix/xdg-home	MIT		The user's home directory as per XDG Specification
+xkbcommon-dl	0.4.2	Francesca Frangipane <francesca@comfysoft.net>	https://github.com/rust-windowing/xkbcommon-dl	MIT		Dynamically loaded xkbcommon and xkbcommon-x11 Rust bindings.
+xkeysym	0.2.1	John Nunley <jtnunley01@gmail.com>	https://github.com/notgull/xkeysym	Apache-2.0 OR MIT OR Zlib		A library for working with X11 keysyms
+xml-rs	0.8.29	Vladimir Matveev <vmatveev@citrine.cc>	https://github.com/kornelski/xml-rs	MIT		An XML library in pure Rust
+yoke	0.8.4	Manish Goregaokar <manishsmail@gmail.com>	https://github.com/unicode-org/icu4x	Unicode-3.0		Abstraction allowing borrowed data to be carried along with the backing data it borrows from
+yoke-derive	0.8.4	Manish Goregaokar <manishsmail@gmail.com>	https://github.com/unicode-org/icu4x	Unicode-3.0		Custom derive for the yoke crate
+zbus	4.4.0	Zeeshan Ali Khan <zeeshanak@gnome.org>	https://github.com/dbus2/zbus/	MIT		API for D-Bus communication
+zbus-lockstep	0.4.4	Luuk van der Duim <luukvanderduim@gmail.com>|Tait Hoyem<tait@tait.tech>	https://github.com/luukvanderduim/zbus-lockstep	MIT		Keep types in lockstep with DBus XML definitions
+zbus-lockstep-macros	0.4.4	Luuk van der Duim <luukvanderduim@gmail.com>	https://github.com/luukvanderduim/zbus-lockstep	MIT		Macros to keep types in lockstep with DBus XML definitions
+zbus_macros	4.4.0	Marc-André Lureau <marcandre.lureau@redhat.com>|Zeeshan Ali Khan <zeeshanak@gnome.org>	https://github.com/dbus2/zbus/	MIT		proc-macros for zbus
+zbus_names	3.0.0	Zeeshan Ali Khan <zeeshanak@gnome.org>	https://github.com/dbus2/zbus/	MIT		A collection of D-Bus bus names types
+zbus_xml	4.0.0	Zeeshan Ali Khan <zeeshanak@gnome.org>	https://github.com/dbus2/zbus/	MIT		API to handle D-Bus introspection XML
+zerocopy	0.8.66		https://github.com/google/zerocopy	Apache-2.0 OR BSD-2-Clause OR MIT		"Zerocopy makes zero-cost memory manipulation effortless. We write ""unsafe"" so you don't have to."
+zerocopy-derive	0.8.66		https://github.com/google/zerocopy	Apache-2.0 OR BSD-2-Clause OR MIT		Custom derive for traits from the zerocopy crate
+zerofrom	0.1.8	The ICU4X Project Developers	https://github.com/unicode-org/icu4x	Unicode-3.0		ZeroFrom trait for constructing
+zerofrom-derive	0.1.8	Manish Goregaokar <manishsmail@gmail.com>	https://github.com/unicode-org/icu4x	Unicode-3.0		Custom derive for the zerofrom crate
+zerotrie	0.2.5	The ICU4X Project Developers	https://github.com/unicode-org/icu4x	Unicode-3.0		A data structure that efficiently maps strings to integers
+zerovec	0.11.9	The ICU4X Project Developers	https://github.com/unicode-org/icu4x	Unicode-3.0		Zero-copy vector backed by a byte array
+zerovec-derive	0.11.7	Manish Goregaokar <manishsmail@gmail.com>	https://github.com/unicode-org/icu4x	Unicode-3.0		Custom derive for the zerovec crate
+zlib-rs	0.6.9		https://github.com/trifectatechfoundation/zlib-rs	Zlib		A memory-safe zlib implementation written in rust
+zvariant	4.2.0	Zeeshan Ali Khan <zeeshanak@gnome.org>	https://github.com/dbus2/zbus/	MIT		D-Bus & GVariant encoding & decoding
+zvariant_derive	4.2.0	Zeeshan Ali Khan <zeeshanak@gnome.org>	https://github.com/dbus2/zbus/	MIT		D-Bus & GVariant encoding & decoding
+zvariant_utils	2.1.0	Zeeshan Ali Khan <zeeshanak@gnome.org>|turbocooler <turbocooler@cocaine.ninja>	https://github.com/dbus2/zbus/	MIT		Various utilities used internally by the zvariant crate.
