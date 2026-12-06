@@ -1,4 +1,5 @@
-# Builds freeclip for Linux, Windows and Android (all arches).
+# Builds freeclip for Linux and Windows (Android APKs are built natively
+# on device via build_termux.sh and uploaded via compile-release-native.sh).
 #
 #   - every push to main, every pull request, and manual runs: build everything
 #     and keep the results as workflow artifacts
@@ -25,9 +26,6 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
-  NDK_VERSION: "27.0.12077973"
-  BUILD_TOOLS: "34.0.0"
-  PLATFORM: "34"
 
 jobs:
   # The dependency-free test command from the README.
@@ -117,97 +115,9 @@ jobs:
           path: dist/*
           retention-days: 14
 
-  # Android with NDK + xtask, matching build_termux.sh's Android flow.
-  android:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { arch: aarch64, triple: aarch64-linux-android, abi: arm64-v8a, cpp_lib_dir: aarch64-linux-android, cargo_env_key: CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS }
-          - { arch: arm, triple: armv7-linux-androideabi, abi: armeabi-v7a, cpp_lib_dir: arm-linux-androideabi, cargo_env_key: CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_RUSTFLAGS }
-          - { arch: x86_64, triple: x86_64-linux-android, abi: x86_64, cpp_lib_dir: x86_64-linux-android, cargo_env_key: CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS }
-          - { arch: x86, triple: i686-linux-android, abi: x86, cpp_lib_dir: i686-linux-android, cargo_env_key: CARGO_TARGET_I686_LINUX_ANDROID_RUSTFLAGS }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-      - name: Install Rust
-        run: |
-          rustup toolchain install stable --profile minimal --target ${{ matrix.triple }}
-          rustup default stable
-      - name: Install Android SDK pieces and host build files
-        run: |
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" --install "ndk;$NDK_VERSION" "build-tools;$BUILD_TOOLS" "platforms;android-$PLATFORM"
-
-          NDK_ROOT="$ANDROID_HOME/ndk/$NDK_VERSION"
-          BF="$PWD/android-host-bfiles"
-          mkdir -p "$BF"
-
-          CPP_LIB_PATH="$NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/${{ matrix.cpp_lib_dir }}"
-          cp "$CPP_LIB_PATH/libc++_shared.so" "$BF/libc++_shared.so"
-          printf 'INPUT(-lc++_shared)\n' > "$BF/libc++_static.so"
-          cp "$ANDROID_HOME/platforms/android-$PLATFORM/android.jar" "$BF/android-$PLATFORM.jar"
-
-          D8_BIN="$ANDROID_HOME/build-tools/$BUILD_TOOLS/d8"
-          if [ ! -x "$D8_BIN" ]; then
-            D8_BIN="$ANDROID_HOME/build-tools/$BUILD_TOOLS/d8.bat"
-          fi
-
-          echo "ANDROID_NDK_HOME=$NDK_ROOT" >> "$GITHUB_ENV"
-          echo "ANDROID_JAR=$BF/android-$PLATFORM.jar" >> "$GITHUB_ENV"
-          echo "ANDROID_LIBCXX_SHARED=$BF/libc++_shared.so" >> "$GITHUB_ENV"
-          echo "D8=$D8_BIN" >> "$GITHUB_ENV"
-          echo "BF=$BF" >> "$GITHUB_ENV"
-          echo "${{ matrix.cargo_env_key }}=-C link-arg=-L$CPP_LIB_PATH -C link-arg=-lc++_shared" >> "$GITHUB_ENV"
-      # Optional. Without these secrets the APK is signed with a debug key that
-      # is generated fresh on every run, so users could not update in place.
-      - name: Signing key
-        env:
-          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
-        run: |
-          if [ -n "$KS_B64" ]; then
-            # Drop any whitespace or newlines a copy-paste may have added.
-            printf '%s' "$KS_B64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/release.keystore" || {
-              echo "::error::ANDROID_KEYSTORE_BASE64 is not valid base64. Re-create it from: base64 -w0 release.keystore"
-              exit 1
-            }
-            keytool -list -keystore "$RUNNER_TEMP/release.keystore" -storepass "$KS_PASS" > /dev/null || {
-              echo "::error::The keystore decoded but would not open: wrong ANDROID_KEYSTORE_PASS, or a corrupted secret"
-              exit 1
-            }
-            echo "ANDROID_KEYSTORE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
-            echo "ANDROID_KEYSTORE_PASS=$KS_PASS" >> "$GITHUB_ENV"
-          else
-            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: signing with a throwaway debug key"
-          fi
-      - uses: Swatinem/rust-cache@v2
-        with:
-          key: android-${{ matrix.arch }}
-      - name: Build
-        run: |
-          unset RUSTC_BOOTSTRAP CARGO_UNSTABLE_BUILD_STD
-          cargo build -q -p xtask
-          LIBRARY_PATH="$BF${LIBRARY_PATH:+:$LIBRARY_PATH}" \
-            ./target/debug/xtask build ${{ matrix.triple }}
-      - name: Collect
-        run: |
-          mkdir dist
-          cp target/apk/freeclip-${{ matrix.abi }}.apk dist/freeclip-android-${{ matrix.arch }}.apk
-      - uses: actions/upload-artifact@v4
-        with:
-          name: freeclip-android-${{ matrix.arch }}
-          path: dist/*
-          retention-days: 14
-
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [test, linux, windows, android]
+    needs: [test, linux, windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -230,7 +140,7 @@ jobs:
           cd dist
           chmod +x freeclip-linux-*   # artifacts lose the executable bit
           ls -l
-          zip -9 -q "freeclip-$GITHUB_REF_NAME-all.zip" freeclip-linux-* freeclip-windows-* freeclip-android-*
+          zip -9 -q "freeclip-$GITHUB_REF_NAME-all.zip" freeclip-linux-* freeclip-windows-*
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
