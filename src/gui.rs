@@ -416,7 +416,7 @@ pub fn run(engine: &Engine, options: eframe::NativeOptions) -> Result<(), eframe
                 history,
                 missing: HashSet::new(),
                 #[cfg(target_os = "android")]
-                status_bar_px: Some(28),
+                status_bar_px: Some(42),
                 tx,
                 status,
                 shared,
