@@ -4,3 +4,5 @@
 /android-host-bfiles/r8.jar
 /android-host-bfiles/d8
 /android-host-bfiles/libc++_static.so
+/dist
+/apk-extract

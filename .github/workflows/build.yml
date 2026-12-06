@@ -124,10 +124,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { arch: aarch64, triple: aarch64-linux-android, abi: arm64-v8a, cpp_lib_dir: aarch64-linux-android }
-          - { arch: arm, triple: armv7-linux-androideabi, abi: armeabi-v7a, cpp_lib_dir: arm-linux-androideabi }
-          - { arch: x86_64, triple: x86_64-linux-android, abi: x86_64, cpp_lib_dir: x86_64-linux-android }
-          - { arch: x86, triple: i686-linux-android, abi: x86, cpp_lib_dir: i686-linux-android }
+          - { arch: aarch64, triple: aarch64-linux-android, abi: arm64-v8a, cpp_lib_dir: aarch64-linux-android, cargo_env_key: CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS }
+          - { arch: arm, triple: armv7-linux-androideabi, abi: armeabi-v7a, cpp_lib_dir: arm-linux-androideabi, cargo_env_key: CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_RUSTFLAGS }
+          - { arch: x86_64, triple: x86_64-linux-android, abi: x86_64, cpp_lib_dir: x86_64-linux-android, cargo_env_key: CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS }
+          - { arch: x86, triple: i686-linux-android, abi: x86, cpp_lib_dir: i686-linux-android, cargo_env_key: CARGO_TARGET_I686_LINUX_ANDROID_RUSTFLAGS }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -163,6 +163,7 @@ jobs:
           echo "ANDROID_LIBCXX_SHARED=$BF/libc++_shared.so" >> "$GITHUB_ENV"
           echo "D8=$D8_BIN" >> "$GITHUB_ENV"
           echo "BF=$BF" >> "$GITHUB_ENV"
+          echo "${{ matrix.cargo_env_key }}=-C link-arg=-L$CPP_LIB_PATH -C link-arg=-lc++_shared" >> "$GITHUB_ENV"
       # Optional. Without these secrets the APK is signed with a debug key that
       # is generated fresh on every run, so users could not update in place.
       - name: Signing key
