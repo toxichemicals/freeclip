@@ -32,7 +32,8 @@ struct App {
     editor: editor_ui::EditorUi,
     /// Height of Android's status bar, which the window is drawn under.
     #[cfg(target_os = "android")]
-    status_bar_px: Option<i32>,
+    status_bar_px: Some(28),
+
     tx: Sender<Message>,
     status: Arc<Mutex<Status>>,
     shared: Arc<Mutex<Settings>>,

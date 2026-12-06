@@ -123,10 +123,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { arch: aarch64, triple: aarch64-linux-android, abi: arm64-v8a, ndk_triple: aarch64-linux-android, cargo_env_key: CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS }
-          - { arch: arm, triple: armv7-linux-androideabi, abi: armeabi-v7a, ndk_triple: armv7a-linux-androideabi, cargo_env_key: CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_RUSTFLAGS }
-          - { arch: x86_64, triple: x86_64-linux-android, abi: x86_64, ndk_triple: x86_64-linux-android, cargo_env_key: CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS }
-          - { arch: x86, triple: i686-linux-android, abi: x86, ndk_triple: i686-linux-android, cargo_env_key: CARGO_TARGET_I686_LINUX_ANDROID_RUSTFLAGS }
+          - { arch: aarch64, triple: aarch64-linux-android, abi: arm64-v8a, ndk_triple: aarch64-linux-android, cpp_lib_dir: aarch64-linux-android, cargo_env_key: CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS }
+          - { arch: arm, triple: armv7-linux-androideabi, abi: armeabi-v7a, ndk_triple: armv7a-linux-androideabi, cpp_lib_dir: arm-linux-androideabi, cargo_env_key: CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_RUSTFLAGS }
+          - { arch: x86_64, triple: x86_64-linux-android, abi: x86_64, ndk_triple: x86_64-linux-android, cpp_lib_key: CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS, cargo_env_key: CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS }
+          - { arch: x86, triple: i686-linux-android, abi: x86, ndk_triple: i686-linux-android, cpp_lib_dir: i686-linux-android, cargo_env_key: CARGO_TARGET_I686_LINUX_ANDROID_RUSTFLAGS }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -144,10 +144,11 @@ jobs:
           "$SDKMANAGER" --install "ndk;$NDK_VERSION" "build-tools;$BUILD_TOOLS" "platforms;android-$PLATFORM"
           NDK_ROOT="$ANDROID_HOME/ndk/$NDK_VERSION"
           SYSROOT_LIB="$NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/${{ matrix.ndk_triple }}"
+          CPP_LIB_PATH="$NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/${{ matrix.cpp_lib_dir }}"
           echo "ANDROID_NDK_HOME=$NDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_JAR=$ANDROID_HOME/platforms/android-$PLATFORM/android.jar" >> "$GITHUB_ENV"
-          echo "NDK_SYSROOT_LIB=$SYSROOT_LIB" >> "$GITHUB_ENV"
-          echo "${{ matrix.cargo_env_key }}=-C link-arg=-L$SYSROOT_LIB -C link-arg=-lc++_shared" >> "$GITHUB_ENV"
+          echo "ANDROID_LIBCXX_SHARED=$CPP_LIB_PATH/libc++_shared.so" >> "$GITHUB_ENV"
+          echo "${{ matrix.cargo_env_key }}=-C link-arg=-L$SYSROOT_LIB -C link-arg=-L$CPP_LIB_PATH -C link-arg=-lc++_shared" >> "$GITHUB_ENV"
       # Optional. Without these secrets the APK is signed with a debug key that
       # is generated fresh on every run, so users could not update in place.
       - name: Signing key
@@ -175,23 +176,6 @@ jobs:
           key: android-${{ matrix.arch }}
       - name: Build
         run: cargo xtask build ${{ matrix.triple }}
-      - name: Bundle libc++_shared.so into APK
-        run: |
-          APK="target/apk/freeclip-${{ matrix.abi }}.apk"
-          STAGE_DIR="$RUNNER_TEMP/cpp-stage"
-          rm -rf "$STAGE_DIR"
-          mkdir -p "$STAGE_DIR/lib/${{ matrix.abi }}"
-          cp "$NDK_SYSROOT_LIB/libc++_shared.so" "$STAGE_DIR/lib/${{ matrix.abi }}/"
-          (cd "$STAGE_DIR" && zip -q -u "$OLDPWD/$APK" "lib/${{ matrix.abi }}/libc++_shared.so")
-          BUILD_TOOLS_BIN="$ANDROID_HOME/build-tools/$BUILD_TOOLS"
-          ALIGNED_APK="$RUNNER_TEMP/aligned.apk"
-          "$BUILD_TOOLS_BIN/zipalign" -f -p 4 "$APK" "$ALIGNED_APK"
-          mv "$ALIGNED_APK" "$APK"
-          if [ -n "${ANDROID_KEYSTORE:-}" ]; then
-            "$BUILD_TOOLS_BIN/apksigner" sign --ks "$ANDROID_KEYSTORE" --ks-pass "env:ANDROID_KEYSTORE_PASS" "$APK"
-          else
-            "$BUILD_TOOLS_BIN/apksigner" sign --ks "$ANDROID_HOME/android.keystore" --ks-pass pass:android "$APK" 2>/dev/null || true
-          fi
       - name: Collect
         run: |
           mkdir dist

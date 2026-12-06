@@ -47,10 +47,15 @@ fn with_activity<R>(
     f: impl FnOnce(&mut JNIEnv, &JObject) -> jni::errors::Result<R>,
 ) -> Option<R> {
     let app = APP.get()?;
-    // SAFETY: android-activity owns both pointers and keeps them valid while
-    // the app runs. `JObject` does not free what it wraps.
-    let vm = unsafe { JavaVM::from_raw(app.vm_as_ptr().cast()) }.ok()?;
-    let activity = unsafe { JObject::from_raw(app.activity_as_ptr().cast()) };
+    let vm_ptr = app.vm_as_ptr();
+    let activity_ptr = app.activity_as_ptr();
+    if vm_ptr.is_null() || activity_ptr.is_null() {
+        return None;
+    }
+    // SAFETY: Non-null pointers come from `AndroidApp` while the app runs.
+    // `JObject::from_raw` does not take ownership or free the Activity.
+    let vm = unsafe { JavaVM::from_raw(vm_ptr.cast()) }.ok()?;
+    let activity = unsafe { JObject::from_raw(activity_ptr.cast()) };
     let mut env = vm.attach_current_thread().ok()?;
     match f(&mut env, &activity) {
         Ok(v) => Some(v),
@@ -60,6 +65,7 @@ fn with_activity<R>(
         }
     }
 }
+
 
 fn permission_granted(name: &str) -> bool {
     let granted = with_activity(|env, activity| {
