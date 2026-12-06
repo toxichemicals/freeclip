@@ -43,7 +43,7 @@ command -v gh >/dev/null 2>&1 || {
 if ! gh auth status >/dev/null 2>&1; then
     echo "error: not authenticated with GitHub CLI; run 'gh auth login'" >&2
     exit 1
-}
+fi
 
 if [ -z "$TAG" ]; then
     version=$(sed -n 's/^version *= *"\(.*\)"/\1/p' Cargo.toml | head -n 1)
