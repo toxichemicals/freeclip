@@ -147,7 +147,7 @@ jobs:
           echo "ANDROID_NDK_HOME=$NDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_JAR=$ANDROID_HOME/platforms/android-$PLATFORM/android.jar" >> "$GITHUB_ENV"
           echo "NDK_SYSROOT_LIB=$SYSROOT_LIB" >> "$GITHUB_ENV"
-          echo "${{ matrix.cargo_env_key }}=-C link-arg=-L$SYSROOT_LIB -C link-arg=-lc++_static" >> "$GITHUB_ENV"
+          echo "${{ matrix.cargo_env_key }}=-C link-arg=-L$SYSROOT_LIB -C link-arg=-lc++_shared" >> "$GITHUB_ENV"
       # Optional. Without these secrets the APK is signed with a debug key that
       # is generated fresh on every run, so users could not update in place.
       - name: Signing key
@@ -175,24 +175,22 @@ jobs:
           key: android-${{ matrix.arch }}
       - name: Build
         run: cargo xtask build ${{ matrix.triple }}
-      - name: Ensure C++ runtime is in APK if dynamically linked
+      - name: Bundle libc++_shared.so into APK
         run: |
           APK="target/apk/freeclip-${{ matrix.abi }}.apk"
-          if readelf -d "target/${{ matrix.triple }}/release/libfreeclip.so" 2>/dev/null | grep -q 'libc++_shared\.so'; then
-            STAGE_DIR="$RUNNER_TEMP/cpp-stage"
-            rm -rf "$STAGE_DIR"
-            mkdir -p "$STAGE_DIR/lib/${{ matrix.abi }}"
-            cp "$NDK_SYSROOT_LIB/libc++_shared.so" "$STAGE_DIR/lib/${{ matrix.abi }}/"
-            (cd "$STAGE_DIR" && zip -q -u "$OLDPWD/$APK" "lib/${{ matrix.abi }}/libc++_shared.so")
-            BUILD_TOOLS_BIN="$ANDROID_HOME/build-tools/$BUILD_TOOLS"
-            ALIGNED_APK="$RUNNER_TEMP/aligned.apk"
-            "$BUILD_TOOLS_BIN/zipalign" -f -p 4 "$APK" "$ALIGNED_APK"
-            mv "$ALIGNED_APK" "$APK"
-            if [ -n "${ANDROID_KEYSTORE:-}" ]; then
-              "$BUILD_TOOLS_BIN/apksigner" sign --ks "$ANDROID_KEYSTORE" --ks-pass "env:ANDROID_KEYSTORE_PASS" "$APK"
-            else
-              "$BUILD_TOOLS_BIN/apksigner" sign --ks "$ANDROID_HOME/android.keystore" --ks-pass pass:android "$APK" 2>/dev/null || true
-            fi
+          STAGE_DIR="$RUNNER_TEMP/cpp-stage"
+          rm -rf "$STAGE_DIR"
+          mkdir -p "$STAGE_DIR/lib/${{ matrix.abi }}"
+          cp "$NDK_SYSROOT_LIB/libc++_shared.so" "$STAGE_DIR/lib/${{ matrix.abi }}/"
+          (cd "$STAGE_DIR" && zip -q -u "$OLDPWD/$APK" "lib/${{ matrix.abi }}/libc++_shared.so")
+          BUILD_TOOLS_BIN="$ANDROID_HOME/build-tools/$BUILD_TOOLS"
+          ALIGNED_APK="$RUNNER_TEMP/aligned.apk"
+          "$BUILD_TOOLS_BIN/zipalign" -f -p 4 "$APK" "$ALIGNED_APK"
+          mv "$ALIGNED_APK" "$APK"
+          if [ -n "${ANDROID_KEYSTORE:-}" ]; then
+            "$BUILD_TOOLS_BIN/apksigner" sign --ks "$ANDROID_KEYSTORE" --ks-pass "env:ANDROID_KEYSTORE_PASS" "$APK"
+          else
+            "$BUILD_TOOLS_BIN/apksigner" sign --ks "$ANDROID_HOME/android.keystore" --ks-pass pass:android "$APK" 2>/dev/null || true
           fi
       - name: Collect
         run: |
