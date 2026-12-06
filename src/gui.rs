@@ -32,7 +32,7 @@ struct App {
     editor: editor_ui::EditorUi,
     /// Height of Android's status bar, which the window is drawn under.
     #[cfg(target_os = "android")]
-    status_bar_px: Some(28),
+    status_bar_px: Option<i32>,
 
     tx: Sender<Message>,
     status: Arc<Mutex<Status>>,
@@ -416,7 +416,7 @@ pub fn run(engine: &Engine, options: eframe::NativeOptions) -> Result<(), eframe
                 history,
                 missing: HashSet::new(),
                 #[cfg(target_os = "android")]
-                status_bar_px: crate::backend::android::status_bar_height_px(),
+                status_bar_px: Some(28),
                 tx,
                 status,
                 shared,
